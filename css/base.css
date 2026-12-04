@@ -1,0 +1,247 @@
+/* Base Reset, Typography, Accessibility & Global Atmosphere */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--bg-pure);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--bg-pure);
+  color: var(--text-primary);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+a,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* Skip Link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 1000;
+  padding: 0.65rem 1.15rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: top 0.2s var(--ease-apple);
+}
+
+.skip-link:focus {
+  top: 46px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Keycaps */
+.kbd {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  padding: 0.14rem 0.45rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-soft);
+}
+
+/* Primary & Secondary CTA Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.92rem 1.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: transform 0.28s var(--ease-apple),
+    background-color 0.24s ease,
+    box-shadow 0.24s ease;
+  will-change: transform;
+  position: relative;
+}
+
+.btn--primary {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 12px 34px rgba(79, 140, 255, 0.28);
+}
+
+.btn--primary:hover {
+  background-color: #659bff;
+  box-shadow: 0 16px 40px rgba(79, 140, 255, 0.4);
+}
+
+.btn--secondary {
+  background-color: var(--bg-elevated-2);
+  color: var(--text-primary);
+}
+
+.btn--secondary:hover {
+  background-color: var(--bg-elevated-3);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+/* Ambient Page Atmosphere */
+.ambient-stage {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ambient-orb {
+  position: absolute;
+  width: min(820px, 95vw);
+  height: min(520px, 60vh);
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.4;
+  will-change: transform;
+}
+
+.ambient-orb--primary {
+  top: -170px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(79, 140, 255, 0.28) 0%,
+    rgba(28, 56, 122, 0.1) 48%,
+    rgba(0, 0, 0, 0) 76%
+  );
+  animation: ambientDrift 18s ease-in-out infinite alternate;
+}
+
+.ambient-orb--secondary {
+  bottom: -240px;
+  right: -120px;
+  background: radial-gradient(
+    circle,
+    rgba(79, 140, 255, 0.14) 0%,
+    rgba(0, 0, 0, 0) 72%
+  );
+  animation: ambientDriftSecondary 24s ease-in-out infinite alternate;
+}
+
+.cursor-spotlight {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 540px;
+  height: 540px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(79, 140, 255, 0.085) 0%,
+    rgba(79, 140, 255, 0.02) 40%,
+    rgba(0, 0, 0, 0) 72%
+  );
+  pointer-events: none;
+  transform: translate3d(-999px, -999px, 0);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cursor-spotlight.is-active {
+    opacity: 1;
+  }
+}
+
+@keyframes ambientDrift {
+  0% {
+    transform: translate3d(-52%, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-48%, 38px, 0) scale(1.08);
+  }
+}
+
+@keyframes ambientDriftSecondary {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-50px, -40px, 0) scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ambient-orb--primary,
+  .ambient-orb--secondary {
+    animation: none;
+  }
+
+  .cursor-spotlight {
+    display: none;
+  }
+
+  .btn {
+    transition: background-color 0.15s ease;
+  }
+}

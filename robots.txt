@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mk9743900.github.io/buddy-site/sitemap.xml

@@ -1,0 +1,642 @@
+/* Hero MacBook Notch Drop + Buddy Panel Mock + Mini-Demo Shared Styles */
+
+/* =========================================================
+   HERO (MacBook Top-of-Screen Framing, Pure Black + Soft Glow)
+   ========================================================= */
+
+.hero {
+  position: relative;
+  z-index: 2;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 var(--gutter) clamp(3.5rem, 8vh, 5.5rem);
+}
+
+.hero-inner {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(2.25rem, 5vh, 3.4rem);
+}
+
+/* Reserves exact space under the 36px top menu bar so headline never jumps or overlaps */
+.hero-notch-slot {
+  width: 100%;
+  min-height: 364px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+  padding-top: 0;
+  padding-bottom: 56px;
+}
+
+/* Soft radial glow directly behind the dropping notch — pure black canvas */
+.hero-notch-glow {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  width: min(760px, 95vw);
+  height: 360px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse 62% 58% at 50% 24%,
+    rgba(79, 140, 255, 0.16) 0%,
+    rgba(79, 140, 255, 0.04) 48%,
+    rgba(0, 0, 0, 0) 78%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ambient breathing halo right around the top-center notch */
+.notch-breath-halo {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 224px;
+  height: 52px;
+  transform: translateX(-50%) scale(0.92);
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(79, 140, 255, 0.48) 0%,
+    rgba(79, 140, 255, 0) 72%
+  );
+  filter: blur(14px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 61;
+  will-change: transform, opacity;
+}
+
+/* Morphing Notch -> Dynamic Island -> Buddy Panel */
+.buddy-notch {
+  position: relative;
+  z-index: 63; /* Drops out of the top-center menu bar notch */
+  width: 174px;
+  height: 36px;
+  border-radius: 0 0 16px 16px;
+  background: #000000;
+  overflow: hidden;
+  transform-origin: top center;
+  will-change: transform, width, height, border-radius, box-shadow;
+}
+
+/* Dynamic Island Drop State */
+.notch-island-pill {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 20px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.island-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.island-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+
+.island-waveform {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 20px;
+}
+
+.island-waveform span {
+  width: 3px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--accent);
+  animation: waveBar 0.9s ease-in-out infinite alternate;
+}
+
+.island-waveform span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.island-waveform span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.island-waveform span:nth-child(4) {
+  animation-delay: 0.45s;
+}
+.island-waveform span:nth-child(5) {
+  animation-delay: 0.2s;
+}
+
+@keyframes waveBar {
+  0% {
+    height: 4px;
+    opacity: 0.55;
+  }
+  100% {
+    height: 18px;
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+   BUDDY PANEL MOCK (Softer text, zero borders, fewer pills, larger type)
+   ========================================================= */
+
+.notch-panel-shell {
+  opacity: 0;
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    #111118 0%,
+    #0a0a0f 100%
+  );
+  pointer-events: none;
+}
+
+.buddy-notch.is-expanded .notch-panel-shell {
+  pointer-events: auto;
+}
+
+.panel-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.panel-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.panel-tab {
+  padding: 0.42rem 0.95rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.panel-tab:hover {
+  color: var(--text-primary);
+}
+
+.panel-tab[aria-selected="true"] {
+  background: rgba(79, 140, 255, 0.2);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.panel-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.panel-status-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-secondary);
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Tab Views */
+.panel-view {
+  display: none;
+  gap: 12px;
+}
+
+.panel-view.is-active {
+  display: grid;
+  animation: viewFade 0.22s var(--ease-apple);
+}
+
+@keyframes viewFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel-view--workspace {
+  grid-template-columns: 1.15fr 1fr 1fr;
+}
+
+.panel-view--week {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.panel-view--clips {
+  grid-template-columns: 1.15fr 1fr 1fr;
+}
+
+/* Borderless soft surface cards inside the panel */
+.mini-card {
+  background: rgba(255, 255, 255, 0.032);
+  border-radius: 18px;
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 168px;
+}
+
+.mini-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.mini-card__title {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.mini-card__subtle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.mini-kbd {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  padding: 0.16rem 0.48rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-secondary);
+}
+
+.voice-bubble {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.voice-reply {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 12px;
+  background: rgba(79, 140, 255, 0.1);
+  color: #bfd5ff;
+  font-size: 0.84rem;
+}
+
+.notepad-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.notepad-line {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.notepad-check {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(79, 140, 255, 0.75);
+  flex-shrink: 0;
+}
+
+.routine-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Reminder / Focus Strip */
+.reminder-box {
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.032);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reminder-box__text {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-soft);
+}
+
+.reminder-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.micro-btn {
+  padding: 0.3rem 0.72rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-secondary);
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.micro-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-primary);
+}
+
+.micro-btn--accent {
+  background: rgba(79, 140, 255, 0.18);
+  color: var(--accent-text);
+}
+
+.micro-btn--accent:hover {
+  background: rgba(79, 140, 255, 0.28);
+  color: var(--text-primary);
+}
+
+.focus-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Week Tab Cards */
+.week-col {
+  background: rgba(255, 255, 255, 0.032);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 168px;
+}
+
+.week-col__day {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.week-task {
+  padding: 9px 10px;
+  border-radius: 11px;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: var(--text-soft);
+  background: var(--card-tint-blue);
+}
+
+.week-task--mint {
+  background: var(--card-tint-mint);
+}
+
+.week-task--amber {
+  background: var(--card-tint-amber);
+}
+
+/* Clips Tab Cards */
+.clip-preview {
+  height: 88px;
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    rgba(79, 140, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.035) 100%
+  );
+  display: flex;
+  align-items: flex-end;
+  padding: 10px;
+  font-size: 0.82rem;
+  color: var(--text-soft);
+}
+
+.clip-shelf-drop {
+  height: 100%;
+  border-radius: 14px;
+  background: rgba(79, 140, 255, 0.07);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px;
+  gap: 5px;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.clip-shelf-drop strong {
+  color: var(--text-soft);
+  font-weight: 600;
+}
+
+/* =========================================================
+   HERO COPY & ACTIONS
+   ========================================================= */
+
+.hero-copy {
+  text-align: center;
+  max-width: 660px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+  opacity: 0;
+  transform: translateY(20px);
+  will-change: transform, opacity;
+}
+
+.hero-title {
+  font-size: clamp(2.15rem, 5.6vw, 4.15rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  color: var(--text-primary);
+}
+
+.hero-subtitle {
+  font-size: clamp(0.98rem, 1.8vw, 1.2rem);
+  line-height: 1.55;
+  color: var(--text-secondary);
+  max-width: 560px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.hero-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.25rem;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.replay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.86rem;
+  color: var(--accent-text);
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+  transition: background-color 0.2s ease;
+}
+
+.replay-btn:hover {
+  background: var(--accent-soft);
+}
+
+/* =========================================================
+   RESPONSIVE MOBILE HERO
+   ========================================================= */
+
+@media (max-width: 720px) {
+  .hero {
+    padding: 0 var(--gutter) 2.5rem;
+  }
+
+  .hero-inner {
+    gap: 1.5rem;
+  }
+
+  .hero-notch-slot {
+    min-height: 0;
+    padding-bottom: 48px;
+  }
+
+  .buddy-notch {
+    width: 126px;
+    height: 34px;
+    border-radius: 0 0 14px 14px;
+  }
+
+  .notch-panel-shell {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .panel-view--workspace,
+  .panel-view--clips {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .panel-view--week {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .mini-card,
+  .week-col {
+    min-height: 0;
+    padding: 12px 13px;
+    gap: 7px;
+  }
+
+  .panel-meta {
+    display: none;
+  }
+
+  .hero-actions {
+    width: 100%;
+    gap: 0.65rem;
+  }
+
+  .hero-actions .btn {
+    flex: 1 1 140px;
+    padding: 0.82rem 1rem;
+    font-size: 0.92rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .island-waveform span {
+    animation: none;
+    height: 10px;
+  }
+
+  .hero-copy {
+    opacity: 1;
+    transform: none;
+  }
+
+  .buddy-notch {
+    width: min(720px, 100%);
+    height: auto;
+    border-radius: var(--radius-panel);
+    transform: translateY(48px);
+    box-shadow: var(--panel-shadow);
+  }
+
+  .notch-island-pill,
+  .notch-breath-halo {
+    display: none;
+  }
+
+  .notch-panel-shell {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
