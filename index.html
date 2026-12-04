@@ -53,6 +53,7 @@
           <span>Buddy</span>
         </a>
         <nav class="mac-menubar__nav" aria-label="Primary">
+          <a class="mac-menubar__link" href="#ai">AI</a>
           <a class="mac-menubar__link" href="#features">Features</a>
           <a class="mac-menubar__link" href="#demo">Demo</a>
           <a class="mac-menubar__link" href="#privacy">Privacy</a>
@@ -89,6 +90,7 @@
     </header>
 
     <nav class="mobile-drawer" data-mobile-drawer aria-label="Mobile navigation">
+      <a href="#ai">On-device AI</a>
       <a href="#features">Features</a>
       <a href="#demo">Interactive Demo</a>
       <a href="#privacy">Privacy</a>
@@ -355,7 +357,133 @@
       </section>
 
       <!-- =========================================================
-           2. SCROLL STORYTELLING — Notch morphs per feature beat
+           2. DEDICATED AI SECTION — Talk, Act, Circle, 100% On-Device
+           ========================================================= -->
+      <section id="ai" class="section" aria-labelledby="ai-heading">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <h2 id="ai-heading" class="section-title">
+              Talk to your Mac. Completely on-device.
+            </h2>
+            <p class="section-lead">
+              Buddy can open apps, play music, and handle everyday Mac tasks—running AI and voice locally, offline, with no account and nothing sent to the cloud.
+            </p>
+          </div>
+
+          <div class="ai-layout" data-reveal>
+            <div class="ai-cards">
+              <article class="ai-card">
+                <h3 class="ai-card__title">Talk to your Mac</h3>
+                <p class="ai-card__body">
+                  Hold <kbd class="kbd">Fn</kbd> (or <kbd class="kbd">Right Option</kbd> on external keyboards) and speak. Buddy listens and answers out loud.
+                </p>
+              </article>
+
+              <article class="ai-card">
+                <h3 class="ai-card__title">Buddy can act for you</h3>
+                <p class="ai-card__body">
+                  Say “open Safari”, “play some music on Apple Music”, “remind me to call mom at 5 pm”, and other everyday Mac actions.
+                </p>
+              </article>
+
+              <article class="ai-card">
+                <h3 class="ai-card__title">Circle mode</h3>
+                <p class="ai-card__body">
+                  Hold <kbd class="kbd">Fn + Control</kbd>, circle anything on screen, and Buddy explains it right there.
+                </p>
+              </article>
+
+              <article class="ai-card">
+                <h3 class="ai-card__title">100% on-device</h3>
+                <p class="ai-card__body">
+                  Both the AI and voice run directly on your Mac. It works offline, needs no account, and sends nothing to the cloud.
+                </p>
+              </article>
+            </div>
+
+            <div class="ai-stage" data-ai-stage aria-live="polite">
+              <div class="ai-stage__menubar" aria-hidden="true">
+                <span>macOS · Offline</span>
+                <span>On-device AI</span>
+              </div>
+
+              <div class="ai-notch">
+                <!-- Beat 1: Voice Waveform -->
+                <div class="ai-notch-state is-active" data-ai-notch-state="voice">
+                  <span class="ai-notch-label">
+                    <span class="live-dot" aria-hidden="true"></span>
+                    “Open Safari…”
+                  </span>
+                  <div class="voice-bars" style="height: 24px;" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+
+                <!-- Beat 2: Opening Safari -->
+                <div class="ai-notch-state" data-ai-notch-state="safari">
+                  <span class="ai-notch-label">
+                    <span class="live-dot" aria-hidden="true"></span>
+                    Opening Safari…
+                  </span>
+                  <span class="mini-card__subtle">Action</span>
+                </div>
+
+                <!-- Beat 3: Playing Music -->
+                <div class="ai-notch-state" data-ai-notch-state="music">
+                  <span class="ai-notch-label">
+                    <span class="live-dot" aria-hidden="true"></span>
+                    Playing music
+                  </span>
+                  <div class="music-waves" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ai-stage__workspace">
+                <div class="safari-mock" data-ai-safari-mock>
+                  <div class="safari-mock__bar">
+                    <div class="safari-mock__dots" aria-hidden="true">
+                      <span></span><span></span><span></span>
+                    </div>
+                    <div class="safari-mock__url">Safari</div>
+                    <span class="mini-card__subtle">Ready</span>
+                  </div>
+                  <div class="safari-mock__page">
+                    <span class="safari-mock__heading">Safari opened locally</span>
+                    <span class="safari-mock__sub">Triggered from voice with no cloud round-trip.</span>
+                  </div>
+                </div>
+
+                <div class="music-mock" data-ai-music-mock>
+                  <div class="music-mock__meta">
+                    <span>Apple Music</span>
+                    <span class="music-mock__sub">Now playing from your command</span>
+                  </div>
+                  <div class="music-waves" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ai-step-pills" role="group" aria-label="AI action animation steps">
+                <button type="button" class="ai-step-pill is-active" data-ai-step-btn="voice" aria-pressed="true">
+                  1. Voice waveform
+                </button>
+                <button type="button" class="ai-step-pill" data-ai-step-btn="safari" aria-pressed="false">
+                  2. Opening Safari…
+                </button>
+                <button type="button" class="ai-step-pill" data-ai-step-btn="music" aria-pressed="false">
+                  3. Playing music
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           3. SCROLL STORYTELLING — Notch morphs per feature beat
            ========================================================= -->
       <section id="features" class="section" aria-labelledby="features-heading">
         <div class="container">
@@ -1169,6 +1297,7 @@
 
           <div class="footer-col">
             <h3 class="footer-col__title">Product</h3>
+            <a href="#ai">On-device AI</a>
             <a href="#features">Features</a>
             <a href="#demo">Interactive Demo</a>
             <a href="#privacy">Privacy</a>
@@ -1204,6 +1333,7 @@
     <script src="./vendor/ScrollTrigger.min.js" defer></script>
     <script src="./js/main.js" defer></script>
     <script src="./js/hero.js" defer></script>
+    <script src="./js/ai-showcase.js" defer></script>
     <script src="./js/story.js" defer></script>
     <script src="./js/mini-demo.js" defer></script>
   </body>

@@ -587,10 +587,248 @@
 }
 
 /* =========================================================
+   DEDICATED ON-DEVICE AI SECTION (#ai)
+   ========================================================= */
+
+.ai-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: clamp(2rem, 4.5vw, 3.5rem);
+  align-items: center;
+}
+
+.ai-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.95rem;
+}
+
+.ai-card {
+  background: var(--bg-elevated-1);
+  border-radius: var(--radius-card);
+  padding: 1.35rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.ai-card__title {
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
+}
+
+.ai-card__body {
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* Pure-black + soft-glow MacBook Action Stage */
+.ai-stage {
+  background: radial-gradient(
+    ellipse 75% 70% at 50% 18%,
+    rgba(79, 140, 255, 0.14) 0%,
+    #07070b 60%,
+    #030306 100%
+  );
+  border-radius: 30px;
+  padding: 0 1.4rem 1.6rem;
+  min-height: 410px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--panel-shadow);
+}
+
+.ai-stage__menubar {
+  width: 100%;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.ai-notch {
+  width: min(360px, 100%);
+  margin-inline: auto;
+  margin-top: 0;
+  background: #0c0c12;
+  border-radius: 999px;
+  padding: 12px 18px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.85);
+}
+
+.ai-notch-state {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.ai-notch-state.is-active {
+  display: flex;
+  animation: sceneFade 0.28s var(--ease-apple);
+}
+
+.ai-notch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-soft);
+}
+
+.ai-stage__workspace {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.85rem;
+  min-height: 245px;
+}
+
+/* Mock Safari Window */
+.safari-mock {
+  background: #0f1017;
+  border-radius: 18px;
+  padding: 12px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0;
+  transform: translateY(14px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease-apple),
+    transform 0.45s var(--ease-apple);
+  box-shadow: var(--card-shadow);
+}
+
+.safari-mock.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.safari-mock__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.safari-mock__dots {
+  display: flex;
+  gap: 6px;
+}
+
+.safari-mock__dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.safari-mock__url {
+  flex: 1;
+  max-width: 220px;
+  text-align: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.045);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.safari-mock__page {
+  background: rgba(255, 255, 255, 0.025);
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.safari-mock__heading {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.safari-mock__sub {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+/* Mock Apple Music Now-Playing Strip */
+.music-mock {
+  background: rgba(79, 140, 255, 0.11);
+  border-radius: 16px;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s var(--ease-apple),
+    transform 0.4s var(--ease-apple);
+}
+
+.music-mock.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.music-mock__meta {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+
+.music-mock__sub {
+  font-size: 0.76rem;
+  color: var(--accent-text);
+}
+
+.ai-step-pills {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.ai-step-pill {
+  padding: 0.34rem 0.8rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.045);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ai-step-pill.is-active {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+/* =========================================================
    RESPONSIVE STORY, DEMO & PRIVACY
    ========================================================= */
 
 @media (max-width: 860px) {
+  .ai-layout {
+    grid-template-columns: 1fr;
+  }
+
   .story-shell {
     grid-template-columns: 1fr;
   }
@@ -627,6 +865,11 @@
   .clips-flying-shot,
   .privacy-ring__pulse {
     animation: none;
+  }
+
+  .safari-mock,
+  .music-mock {
+    transition: none;
   }
 
   .circle-draw-path {
