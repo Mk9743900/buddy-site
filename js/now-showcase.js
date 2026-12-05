@@ -113,11 +113,11 @@
   // -------------------------------------------------------
   // 2. Interactive Controls inside Now Cards
   // -------------------------------------------------------
-  // Music track & play/pause
+  // Music track & play/pause (made-up artist names)
   const tracks = [
-    { title: "Midnight Focus", artist: "Nils Frahm", app: "Apple Music", prog: "58%" },
-    { title: "Warm Tape Loop", artist: "Olafur Arnalds", app: "Spotify", prog: "36%" },
-    { title: "Rain on Cedar", artist: "Kiasmos", app: "Apple Music", prog: "74%" },
+    { title: "Midnight Focus", artist: "Sora Takahashi", app: "Apple Music", prog: "58%" },
+    { title: "Warm Tape Loop", artist: "Paper Lantern Club", app: "Spotify", prog: "36%" },
+    { title: "Rain on Cedar", artist: "Kestrel & Pine", app: "Apple Music", prog: "74%" },
   ];
   let trackIdx = 0;
   let isPlaying = true;
@@ -365,17 +365,18 @@
       })
       .to(cursor, { opacity: 0, duration: 0.25 }, "<+0.15")
 
-      // Step 3: Sections appear one by one
+      // Step 3: Sections appear one by one (ensure every card reaches full opacity: 1)
       .to(
         cards,
         {
           opacity: 1,
           y: 0,
           scale: 1,
-          duration: 0.42,
-          stagger: 0.085,
+          duration: 0.36,
+          stagger: 0.06,
           ease: "power3.out",
           onComplete: () => {
+            gsap.set(cards, { opacity: 1, clearProps: "opacity,transform" });
             panel.classList.add("is-interactive");
             if (closedNotch) closedNotch.classList.remove("is-hovered");
           },
@@ -385,8 +386,9 @@
 
       // Step 4: Trigger Edit Mode wiggle + swap Music from left to right
       .add(() => {
+        gsap.set(cards, { opacity: 1 });
         runEditModeSwap();
-      }, "+=0.55");
+      }, "+=0.45");
   };
 
   if (prefersReducedMotion) {
@@ -402,7 +404,7 @@
           }
         });
       },
-      { threshold: 0.28 }
+      { threshold: 0.12 }
     );
     observer.observe(stage);
   } else {

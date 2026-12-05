@@ -249,4 +249,18 @@
       musicBtn.textContent = playing ? "Play" : "Pause";
     });
   }
+
+  // Double-click card header to open native Apple app (simulated feedback)
+  const doubleClickToast = document.querySelector("[data-demo-dblclick-toast]");
+  demoPanel.querySelectorAll("[data-demo-open-app]").forEach((head) => {
+    head.addEventListener("dblclick", () => {
+      if (!doubleClickToast) return;
+      const appName = head.dataset.demoOpenApp;
+      doubleClickToast.textContent = `Opening ${appName}…`;
+      window.setTimeout(() => {
+        doubleClickToast.textContent =
+          "Tip: Double-click any card header to open Apple Reminders, Notes, or Calendar";
+      }, 2200);
+    });
+  });
 })();

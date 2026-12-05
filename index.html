@@ -29,12 +29,12 @@
     <meta name="twitter:image" content="https://mk9743900.github.io/buddy-site/assets/og-cover.webp" />
 
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./css/tokens.css" />
-    <link rel="stylesheet" href="./css/base.css" />
-    <link rel="stylesheet" href="./css/layout.css" />
-    <link rel="stylesheet" href="./css/notch.css" />
-    <link rel="stylesheet" href="./css/now.css" />
-    <link rel="stylesheet" href="./css/animations.css" />
+    <link rel="stylesheet" href="./css/tokens.css?v=2" />
+    <link rel="stylesheet" href="./css/base.css?v=2" />
+    <link rel="stylesheet" href="./css/layout.css?v=2" />
+    <link rel="stylesheet" href="./css/notch.css?v=2" />
+    <link rel="stylesheet" href="./css/now.css?v=2" />
+    <link rel="stylesheet" href="./css/animations.css?v=2" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -53,14 +53,12 @@
           <span class="mac-menubar__dot" aria-hidden="true"></span>
           <span>Buddy</span>
         </a>
-        <nav class="mac-menubar__nav" aria-label="Primary">
+        <nav class="mac-menubar__nav" aria-label="Primary left">
           <a class="mac-menubar__link" href="#now">Now</a>
           <a class="mac-menubar__link" href="#ai">AI</a>
+          <a class="mac-menubar__link" href="#popups">Pop-ups</a>
           <a class="mac-menubar__link" href="#features">Features</a>
           <a class="mac-menubar__link" href="#demo">Demo</a>
-          <a class="mac-menubar__link" href="#privacy">Privacy</a>
-          <a class="mac-menubar__link" href="./install.html">Install</a>
-          <a class="mac-menubar__link" href="./changelog.html">Changelog</a>
         </nav>
       </div>
 
@@ -70,12 +68,15 @@
       </div>
 
       <div class="mac-menubar__right">
+        <a class="mac-menubar__link" href="#privacy">Privacy</a>
+        <a class="mac-menubar__link" href="./install.html">Install</a>
+        <a class="mac-menubar__link" href="./changelog.html">Changelog</a>
         <a class="mac-menubar__link" href="#pricing">Pricing</a>
         <a
           class="mac-menubar__download"
-          href="https://github.com/Mk9743900/buddy-site/releases/latest/download/Buddy-PLACEHOLDER.dmg"
+          href="https://mohdisrahar.gumroad.com/l/buddy-mac"
         >
-          Download
+          Buy for $9
         </a>
         <button
           class="mac-menubar__toggle"
@@ -94,8 +95,10 @@
     <nav class="mobile-drawer" data-mobile-drawer aria-label="Mobile navigation">
       <a href="#now">Now tab</a>
       <a href="#ai">On-device AI</a>
+      <a href="#popups">Notch pop-ups</a>
       <a href="#features">Features</a>
       <a href="#demo">Interactive Demo</a>
+      <a href="#coming-soon">Coming soon</a>
       <a href="#privacy">Privacy</a>
       <a href="#pricing">Pricing</a>
       <a href="./install.html">Install guide</a>
@@ -287,10 +290,10 @@
                   <article class="mini-card">
                     <div class="mini-card__head">
                       <span class="mini-card__title">Screenshots</span>
-                      <span class="mini-card__subtle">Recent</span>
+                      <span class="mini-card__subtle">Just now</span>
                     </div>
                     <div class="clip-preview">
-                      <span>Screen capture · Today</span>
+                      <span>Screen Shot 2026-12-05.png</span>
                     </div>
                   </article>
 
@@ -301,19 +304,28 @@
                     <div class="notepad-lines">
                       <div class="notepad-line">
                         <span class="notepad-check" aria-hidden="true"></span>
-                        <span>release-notes.pdf</span>
+                        <span>Product-Brief.pdf</span>
                       </div>
                       <div class="notepad-line">
                         <span class="notepad-check" aria-hidden="true"></span>
-                        <span>Copied text · 2m ago</span>
+                        <span>“Hold Fn to talk locally”</span>
                       </div>
                     </div>
                   </article>
 
                   <article class="mini-card">
-                    <div class="clip-shelf-drop">
-                      <strong>File shelf</strong>
-                      <span>Drag files onto the notch to park them</span>
+                    <div class="mini-card__head">
+                      <span class="mini-card__title">File shelf</span>
+                      <span class="mini-card__subtle">Parked</span>
+                    </div>
+                    <div class="notepad-lines">
+                      <div class="notepad-line">
+                        <span class="notepad-check" aria-hidden="true"></span>
+                        <span>Design-Notes.md</span>
+                      </div>
+                    </div>
+                    <div class="routine-links">
+                      <span>Drag files onto the notch</span>
                     </div>
                   </article>
                 </div>
@@ -334,23 +346,23 @@
             <div class="hero-actions">
               <a
                 class="btn btn--primary"
-                href="https://github.com/Mk9743900/buddy-site/releases/latest/download/Buddy-PLACEHOLDER.dmg"
+                href="https://mohdisrahar.gumroad.com/l/buddy-mac"
                 data-magnetic
               >
-                Download for Mac
+                Buy for $9
               </a>
               <a
                 class="btn btn--secondary"
-                href="https://PLACEHOLDER.lemonsqueezy.com/checkout"
+                href="#now"
                 data-magnetic
               >
-                Buy Early Access
+                Explore Now tab
               </a>
             </div>
 
             <div class="hero-meta-row">
               <span>Runs locally on Apple silicon</span>
-              <span>One-time early access · No subscription</span>
+              <span>$9 USD · One-time early access · No subscription</span>
               <button type="button" class="replay-btn" data-replay-hero>
                 Replay notch morph
               </button>
@@ -484,7 +496,7 @@
                           </div>
                           <div class="now-track-meta">
                             <span class="now-track-title" data-now-track-title>Midnight Focus</span>
-                            <span class="now-track-artist" data-now-track-artist>Nils Frahm</span>
+                            <span class="now-track-artist" data-now-track-artist>Sora Takahashi</span>
                           </div>
                         </div>
                         <div class="now-progress-track" aria-hidden="true">
@@ -679,19 +691,23 @@
                     aria-labelledby="now-tab-clips"
                     data-now-view="clips"
                   >
-                    <div class="now-secondary-grid">
-                      <article class="now-card">
-                        <span class="now-card__title">Screenshots</span>
-                        <p class="now-card__sub">Recent Mac captures ready in one view.</p>
-                      </article>
-                      <article class="now-card">
-                        <span class="now-card__title">Clipboard &amp; Downloads</span>
-                        <p class="now-card__sub">Recent copied items and downloaded files.</p>
-                      </article>
-                      <article class="now-card">
-                        <span class="now-card__title">File shelf</span>
-                        <p class="now-card__sub">Drag files onto the notch to park them.</p>
-                      </article>
+                    <div class="clips-items-grid">
+                      <div class="clips-item-chip">
+                        <span class="clips-item-chip__name">Screen Shot 2026-12-05.png</span>
+                        <span class="clips-item-chip__meta">Screenshot · Just now</span>
+                      </div>
+                      <div class="clips-item-chip">
+                        <span class="clips-item-chip__name">Product-Brief.pdf</span>
+                        <span class="clips-item-chip__meta">PDF · Recent downloads</span>
+                      </div>
+                      <div class="clips-item-chip">
+                        <span class="clips-item-chip__name">“Hold Fn to talk locally”</span>
+                        <span class="clips-item-chip__meta">Copied text · 2m ago</span>
+                      </div>
+                      <div class="clips-item-chip">
+                        <span class="clips-item-chip__name">Design-Notes.md</span>
+                        <span class="clips-item-chip__meta">File shelf · Parked on notch</span>
+                      </div>
                     </div>
                   </div>
 
@@ -844,7 +860,7 @@
 
           <!-- Short Privacy Strip Under Section -->
           <div class="now-privacy-strip" data-reveal>
-            On-device AI. Camera only on tap. Your notes and tasks stay on your Mac.
+            On-device AI. Camera only on tap. Your notes stay on your Mac. Tasks sync through Apple Reminders.
           </div>
         </div>
       </section>
@@ -866,9 +882,9 @@
           <div class="ai-layout" data-reveal>
             <div class="ai-cards">
               <article class="ai-card">
-                <h3 class="ai-card__title">Talk to your Mac</h3>
+                <h3 class="ai-card__title">Buddy talks back</h3>
                 <p class="ai-card__body">
-                  Hold <kbd class="kbd">Fn</kbd> (or <kbd class="kbd">Right Option</kbd> on external keyboards) and speak. Buddy listens and answers out loud.
+                  Hold <kbd class="kbd">Fn</kbd> (or <kbd class="kbd">Right Option</kbd> on external keyboards) and speak. Buddy answers out loud in a natural on-device voice.
                 </p>
               </article>
 
@@ -976,7 +992,76 @@
       </section>
 
       <!-- =========================================================
-           3. SCROLL STORYTELLING — Notch morphs per feature beat
+           4. BIG HIGHLIGHT — Pop-ups that drop from the notch
+           ========================================================= -->
+      <section id="popups" class="section" aria-labelledby="popups-heading">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <h2 id="popups-heading" class="section-title">
+              Pop-ups that drop from the notch.
+            </h2>
+            <p class="section-lead">
+              Due reminders slide down like iPhone’s Dynamic Island with Done and Snooze—and every screenshot lands in Clips instantly with a toast, then slides back up.
+            </p>
+          </div>
+
+          <div class="popup-stage" data-popup-stage>
+            <div class="popup-mac-top">
+              <div class="popup-menubar">
+                <span>Buddy</span>
+                <div class="popup-top-notch" aria-hidden="true">
+                  <span class="mac-menubar__camera"></span>
+                  <span class="mac-menubar__status"></span>
+                </div>
+                <span>5:00 PM</span>
+              </div>
+
+              <div class="popup-drop-pill" data-popup-pill>
+                <!-- Variant 1: Due Reminder Pop-up -->
+                <div class="popup-variant is-active" data-popup-variant="reminder">
+                  <div class="popup-variant__row">
+                    <div>
+                      <p class="popup-variant__title" data-popup-reminder-status>Call mom · 5:00 PM</p>
+                      <p class="popup-variant__sub">Apple Reminders · Due now</p>
+                    </div>
+                    <div class="reminder-actions">
+                      <button type="button" class="micro-btn micro-btn--accent" data-popup-action="done">
+                        Done
+                      </button>
+                      <button type="button" class="micro-btn" data-popup-action="snooze">
+                        Snooze
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Variant 2: Screenshot to Clips Toast -->
+                <div class="popup-variant" data-popup-variant="clips">
+                  <div class="popup-variant__row">
+                    <div>
+                      <p class="popup-variant__title">Screenshot saved to Clips</p>
+                      <p class="popup-variant__sub">Screen Shot 2026-12-05.png · Ready to drag</p>
+                    </div>
+                    <span class="micro-btn micro-btn--accent">In Clips</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="now-stage-controls">
+              <button type="button" class="sound-pill is-active" data-popup-trigger="reminder">
+                Reminder pop-up
+              </button>
+              <button type="button" class="sound-pill" data-popup-trigger="clips">
+                Screenshot to Clips toast
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           5. SCROLL STORYTELLING — Notch morphs per feature beat
            ========================================================= -->
       <section id="features" class="section" aria-labelledby="features-heading">
         <div class="container">
@@ -993,10 +1078,10 @@
             <!-- Left column: Feature Story Beats -->
             <div class="story-steps">
               <article class="story-beat is-active" data-story-beat="talk">
-                <p class="story-beat__eyebrow">Talk to Buddy</p>
-                <h3 class="story-beat__title">Hold Fn. Speak naturally.</h3>
+                <p class="story-beat__eyebrow">Buddy talks back</p>
+                <h3 class="story-beat__title">Answers out loud in a natural on-device voice.</h3>
                 <p class="story-beat__copy">
-                  Hold <kbd class="kbd">Fn</kbd> (or <kbd class="kbd">Right Option</kbd> on external keyboards) to talk to Buddy. It listens and answers out loud, entirely on your Mac.
+                  Hold <kbd class="kbd">Fn</kbd> (or <kbd class="kbd">Right Option</kbd> on external keyboards) to talk to Buddy. It listens and answers out loud on your Mac.
                 </p>
                 <div class="story-beat__mobile-preview">
                   <div class="voice-bars" aria-hidden="true">
@@ -1014,8 +1099,8 @@
                 <div class="story-beat__mobile-preview" data-circle-preview>
                   <div class="circle-stage-canvas">
                     <div class="circle-target-box">
-                      <p class="circle-target-title">Activity Monitor · Local Inference</p>
-                      <p class="circle-target-meta">Zero outbound packets</p>
+                      <p class="circle-target-title">SwiftUI · NotchPanelView</p>
+                      <p class="circle-target-meta">Circle anything on screen</p>
                       <svg class="circle-draw-svg" viewBox="0 0 260 90" aria-hidden="true">
                         <path
                           class="circle-draw-path"
@@ -1024,42 +1109,53 @@
                       </svg>
                     </div>
                     <div class="circle-answer-bubble">
-                      Buddy: Your model is running locally on Apple silicon memory with no network traffic.
+                      Buddy explains the code, chart, or message you circled locally on your Mac.
                     </div>
                   </div>
                 </div>
               </article>
 
               <article class="story-beat" data-story-beat="clips">
-                <p class="story-beat__eyebrow">Clips</p>
-                <h3 class="story-beat__title">Drop, copy, and park in one shelf.</h3>
+                <p class="story-beat__eyebrow">Screenshot to Clips</p>
+                <h3 class="story-beat__title">Every screenshot lands in Clips instantly with a toast.</h3>
                 <p class="story-beat__copy">
                   Screenshots, recent downloads, clipboard history, and a drag-onto-the-notch file shelf live together in Clips so nothing gets buried in Finder.
                 </p>
                 <div class="story-beat__mobile-preview">
-                  <img
-                    src="./assets/placeholders/clips-screenshot.webp"
-                    alt="Placeholder for Buddy Clips screenshot thumbnail"
-                    width="800"
-                    height="500"
-                    loading="lazy"
-                  />
+                  <div class="clips-items-grid">
+                    <div class="clips-item-chip">
+                      <span class="clips-item-chip__name">Screen Shot.png</span>
+                      <span class="clips-item-chip__meta">Screenshot · Just now</span>
+                    </div>
+                    <div class="clips-item-chip">
+                      <span class="clips-item-chip__name">Product-Brief.pdf</span>
+                      <span class="clips-item-chip__meta">PDF · Downloads</span>
+                    </div>
+                    <div class="clips-item-chip">
+                      <span class="clips-item-chip__name">“Hold Fn to talk”</span>
+                      <span class="clips-item-chip__meta">Copied text</span>
+                    </div>
+                    <div class="clips-item-chip">
+                      <span class="clips-item-chip__name">Design-Notes.md</span>
+                      <span class="clips-item-chip__meta">Parked on notch</span>
+                    </div>
+                  </div>
                 </div>
               </article>
 
               <article class="story-beat" data-story-beat="reminders">
-                <p class="story-beat__eyebrow">Tasks &amp; Apple Reminders</p>
-                <h3 class="story-beat__title">Synced with iPhone and Apple Watch.</h3>
+                <p class="story-beat__eyebrow">One double-click to the full app</p>
+                <h3 class="story-beat__title">Synced with Apple Reminders. Quick jump when you need more.</h3>
                 <p class="story-beat__copy">
-                  Type or say “remind me to call mom at 5 pm.” Buddy syncs directly with Apple Reminders and pops up due tasks on the notch with Done and Snooze.
+                  Type or say “remind me to call mom at 5 pm.” Double-click a card header anytime to open Apple Reminders, Notes, or Calendar.
                 </p>
               </article>
 
               <article class="story-beat" data-story-beat="week">
-                <p class="story-beat__eyebrow">Week view &amp; Daily rituals</p>
-                <h3 class="story-beat__title">Plan your day. Wrap up calmly.</h3>
+                <p class="story-beat__eyebrow">Plan your day &amp; Wrap up · Your colours</p>
+                <h3 class="story-beat__title">Morning planning, evening wrap-up, and custom Workspace colours.</h3>
                 <p class="story-beat__copy">
-                  Organize your week with drag and drop, jot quick notes in the daily notepad, swipe between tabs with two fingers, and tint cards with custom colours.
+                  Get a morning planning prompt and an evening wrap-up at times you choose in Settings, drag tasks across Week view, and style Workspace cards with a colour picker.
                 </p>
               </article>
 
@@ -1130,21 +1226,25 @@
                   <!-- Scene 3: Clips -->
                   <div class="story-scene" data-story-scene="clips">
                     <div class="mini-card__head">
-                      <span class="mini-card__title">Clips shelf</span>
-                      <span class="mini-card__subtle">Screenshots · Downloads · Clipboard</span>
+                      <span class="mini-card__title">Screenshot to Clips</span>
+                      <span class="mini-card__subtle">Instant toast</span>
                     </div>
-                    <div class="clips-fly-stage">
-                      <div class="clips-flying-shot">
-                        <img
-                          src="./assets/placeholders/clips-screenshot.webp"
-                          alt="Screenshot flying into Buddy Clips shelf placeholder"
-                          width="800"
-                          height="500"
-                          loading="lazy"
-                        />
+                    <div class="clips-items-grid">
+                      <div class="clips-item-chip">
+                        <span class="clips-item-chip__name">Screen Shot.png</span>
+                        <span class="clips-item-chip__meta">Screenshot · Just now</span>
                       </div>
-                      <div class="clip-shelf-drop" style="width: 100%; height: auto;">
-                        <span>Drop files onto the notch to park them</span>
+                      <div class="clips-item-chip">
+                        <span class="clips-item-chip__name">Product-Brief.pdf</span>
+                        <span class="clips-item-chip__meta">PDF · Downloads</span>
+                      </div>
+                      <div class="clips-item-chip">
+                        <span class="clips-item-chip__name">“Hold Fn to talk”</span>
+                        <span class="clips-item-chip__meta">Clipboard · 2m ago</span>
+                      </div>
+                      <div class="clips-item-chip">
+                        <span class="clips-item-chip__name">Design-Notes.md</span>
+                        <span class="clips-item-chip__meta">Parked on notch</span>
                       </div>
                     </div>
                   </div>
@@ -1262,8 +1362,8 @@
 
           <div class="demo-shell" data-reveal>
             <div class="demo-controls-bar">
-              <span>Custom card colour:</span>
-              <div class="swatch-group" role="group" aria-label="Choose card colour theme">
+              <span>Your colours:</span>
+              <div class="swatch-group" role="group" aria-label="Choose Workspace card colour">
                 <button
                   type="button"
                   class="swatch-btn swatch-btn--default is-selected"
@@ -1289,7 +1389,9 @@
                   data-demo-swatch="amber"
                 ></button>
               </div>
-              <span class="mini-card__subtle">Swipe left/right inside panel to switch tabs</span>
+              <span class="mini-card__subtle" data-demo-dblclick-toast>
+                Tip: Double-click any card header to open Apple Reminders, Notes, or Calendar
+              </span>
             </div>
 
             <div class="demo-panel" data-demo-panel data-card-theme="default">
@@ -1363,7 +1465,7 @@
                 </div>
 
                 <div class="demo-card">
-                  <div class="mini-card__head">
+                  <div class="mini-card__head" data-demo-open-app="Apple Notes" title="Double-click to open Apple Notes">
                     <span class="mini-card__title">Daily notepad</span>
                     <div class="reminder-actions">
                       <button type="button" class="micro-btn" data-demo-routine="plan">
@@ -1458,18 +1560,20 @@
                 data-demo-view="clips"
               >
                 <div class="demo-card">
-                  <div class="mini-card__head">
-                    <span class="mini-card__title">Screenshots</span>
+                  <div class="mini-card__head" data-demo-open-app="Apple Reminders" title="Double-click to open Apple Reminders">
+                    <span class="mini-card__title">Screenshots &amp; Clips</span>
                     <span class="mini-card__subtle">Today</span>
                   </div>
-                  <img
-                    src="./assets/placeholders/clips-screenshot.webp"
-                    alt="Placeholder screenshot inside Buddy Clips demo"
-                    width="800"
-                    height="500"
-                    loading="lazy"
-                    style="border-radius: 12px;"
-                  />
+                  <div class="notepad-lines">
+                    <div class="notepad-line">
+                      <span class="notepad-check" aria-hidden="true"></span>
+                      <span>Screen Shot 2026-12-05.png</span>
+                    </div>
+                    <div class="notepad-line">
+                      <span class="notepad-check" aria-hidden="true"></span>
+                      <span>Product-Brief.pdf</span>
+                    </div>
+                  </div>
                 </div>
 
                 <div class="demo-card">
@@ -1482,7 +1586,7 @@
                   <div class="notepad-lines" data-demo-shelf-list>
                     <div class="notepad-line">
                       <span class="notepad-check" aria-hidden="true"></span>
-                      <span>Launch-checklist.md</span>
+                      <span>Design-Notes.md</span>
                     </div>
                   </div>
                 </div>
@@ -1494,11 +1598,11 @@
                   <div class="notepad-lines">
                     <div class="notepad-line">
                       <span class="notepad-check" aria-hidden="true"></span>
-                      <span>Buddy-EarlyAccess.dmg</span>
+                      <span>“Hold Fn to talk locally”</span>
                     </div>
                     <div class="notepad-line">
                       <span class="notepad-check" aria-hidden="true"></span>
-                      <span>Copied snippet · Just now</span>
+                      <span>Invoice-104.pdf · Downloads</span>
                     </div>
                   </div>
                 </div>
@@ -1509,16 +1613,59 @@
       </section>
 
       <!-- =========================================================
-           4. PRIVACY BOUNDARY ("Your Mac")
+           6. COMING SOON (Not included in Early Access 1.0 yet)
+           ========================================================= -->
+      <section id="coming-soon" class="section" aria-labelledby="coming-soon-heading">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <span class="coming-soon-badge">Coming soon · Not in Early Access 1.0 yet</span>
+            <h2 id="coming-soon-heading" class="section-title">
+              On the roadmap next.
+            </h2>
+            <p class="section-lead">
+              These upcoming workflows are still in development and are not part of today’s release.
+            </p>
+          </div>
+
+          <div class="coming-soon-grid" data-reveal>
+            <article class="coming-soon-card">
+              <span class="coming-soon-card__tag">Coming soon</span>
+              <h3 class="coming-soon-card__title">Claude Code approvals in the notch</h3>
+              <p class="coming-soon-card__copy">
+                Allow or Reject Claude Code actions right from the notch without switching windows.
+              </p>
+            </article>
+
+            <article class="coming-soon-card">
+              <span class="coming-soon-card__tag">Coming soon</span>
+              <h3 class="coming-soon-card__title">Drop files from iPhone</h3>
+              <p class="coming-soon-card__copy">
+                Send files from your iPhone straight onto Buddy’s notch file shelf.
+              </p>
+            </article>
+
+            <article class="coming-soon-card">
+              <span class="coming-soon-card__tag">Coming soon</span>
+              <h3 class="coming-soon-card__title">Siri &amp; Shortcuts</h3>
+              <p class="coming-soon-card__copy">
+                Run Buddy actions and routines directly from Siri and Apple Shortcuts.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           7. PRIVACY BOUNDARY ("Your Mac")
            ========================================================= -->
       <section id="privacy" class="section" aria-labelledby="privacy-heading">
         <div class="container">
           <div class="section-header" data-reveal>
             <h2 id="privacy-heading" class="section-title">
-              Everything stays inside your Mac.
+              Processed on your Mac. Never uploaded.
             </h2>
             <p class="section-lead">
-              Local AI inference and local voice synthesis mean your voice, circled screenshots, notes, and files never leave your computer.
+              AI, voice, Circle mode, screenshots, notes, and files are processed on your Mac and never uploaded.
             </p>
           </div>
 
@@ -1528,28 +1675,31 @@
 
               <div class="privacy-diagram">
                 <div class="privacy-node">
-                  <span>Voice input (<kbd class="kbd">Fn</kbd>)</span>
-                  <span class="privacy-node__tag">On-device</span>
+                  <span>AI, voice &amp; Circle mode</span>
+                  <span class="privacy-node__tag">Processed on Mac</span>
                 </div>
                 <div class="privacy-node">
-                  <span>Circle mode screen capture</span>
-                  <span class="privacy-node__tag">Local memory only</span>
+                  <span>Screenshots, notes &amp; files</span>
+                  <span class="privacy-node__tag">Never uploaded</span>
                 </div>
                 <div class="privacy-node">
-                  <span>Local language &amp; voice models</span>
-                  <span class="privacy-node__tag">Apple silicon</span>
+                  <span>Reminders &amp; Calendar</span>
+                  <span class="privacy-node__tag">Apple iCloud sync</span>
                 </div>
                 <div class="privacy-wall-badge">
-                  Your Mac boundary — zero cloud inference, zero trackers
+                  Your notes stay on your Mac. Tasks sync through Apple Reminders.
                 </div>
               </div>
 
               <div style="display: flex; flex-direction: column; gap: 1rem;">
                 <h3 style="font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em;">
-                  No cloud account required.
+                  Honest local privacy.
                 </h3>
                 <p style="color: var(--text-secondary); line-height: 1.65;">
-                  Buddy runs open-weight local models directly on your Mac using llama.cpp, Qwen 3.5, Kokoro-82M, and FluidAudio. Apple Reminders and Calendar sync through macOS system permissions you control.
+                  Buddy runs open-weight local models directly on your Mac using llama.cpp, Qwen 3.5, Kokoro-82M, and FluidAudio. Reminders and Calendar sync through Apple’s iCloud, just like Apple’s own apps.
+                </p>
+                <p style="color: var(--text-secondary); line-height: 1.65;">
+                  Optional: Claude usage meter. Off by default. When you turn it on, Buddy asks Anthropic for your usage using your existing Claude Code login.
                 </p>
                 <a class="replay-btn" href="./credits.html" style="width: fit-content; padding-left: 0;">
                   See open-source models &amp; credits →
@@ -1599,31 +1749,25 @@
         <div class="container">
           <div class="pricing-card" data-reveal>
             <span class="mini-card__subtle">Early Access</span>
-            <h2 id="pricing-heading" class="pricing-amount">[PRICE_PLACEHOLDER]</h2>
+            <h2 id="pricing-heading" class="pricing-amount">$9 USD</h2>
             <p class="pricing-sub">
-              One-time early access purchase. No subscription, no per-token billing, and all AI runs locally on your Mac.
+              One-time early access purchase. No subscription, no per-token billing. You get the DMG from Gumroad right after paying.
             </p>
             <ul class="pricing-list">
-              <li>Local AI &amp; local voice</li>
+              <li>Local AI &amp; on-device voice</li>
+              <li>Now tab &amp; notch pop-ups</li>
               <li>Circle mode</li>
-              <li>Clips &amp; file shelf</li>
-              <li>Reminders &amp; Week view</li>
-              <li>Focus timer &amp; sounds</li>
+              <li>Clips &amp; instant screenshot toast</li>
+              <li>Plan your day &amp; Wrap up</li>
+              <li>Reminders, Week view &amp; Focus timer</li>
             </ul>
             <div class="pricing-actions">
               <a
                 class="btn btn--primary"
-                href="https://github.com/Mk9743900/buddy-site/releases/latest/download/Buddy-PLACEHOLDER.dmg"
+                href="https://mohdisrahar.gumroad.com/l/buddy-mac"
                 data-magnetic
               >
-                Download DMG
-              </a>
-              <a
-                class="btn btn--secondary"
-                href="https://PLACEHOLDER.lemonsqueezy.com/checkout"
-                data-magnetic
-              >
-                Buy Early Access
+                Buy for $9
               </a>
             </div>
           </div>
@@ -1666,13 +1810,32 @@
                 aria-expanded="false"
                 data-faq-trigger
               >
-                <span>Does Buddy work on an external monitor or a Mac without a notch?</span>
+                <span>Does Buddy work on an external monitor?</span>
                 <span class="faq-icon" aria-hidden="true">+</span>
               </button>
               <div class="faq-panel">
                 <div class="faq-panel__inner">
                   <p class="faq-panel__body">
                     Yes. Buddy works on every monitor—built-in MacBook displays and external monitors alike—and supports two-finger swipe between tabs and custom card colours.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                data-faq-trigger
+              >
+                <span>Does Buddy work on Macs without a notch?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel__inner">
+                  <p class="faq-panel__body">
+                    TODO-ASK-ME
                   </p>
                 </div>
               </div>
@@ -1710,7 +1873,7 @@
               <div class="faq-panel">
                 <div class="faq-panel__inner">
                   <p class="faq-panel__body">
-                    Buddy syncs directly with Apple Reminders. When you type or say “remind me to call mom at 5 pm,” it appears across your Mac, iPhone, and Apple Watch, and pops up on the notch with Done and Snooze when due.
+                    Buddy syncs directly with Apple Reminders through Apple’s iCloud, just like Apple’s own apps. When you type or say “remind me to call mom at 5 pm,” it appears across your Mac, iPhone, and Apple Watch, and pops up on the notch with Done and Snooze when due.
                   </p>
                 </div>
               </div>
@@ -1747,22 +1910,22 @@
             Ready to put Buddy in your notch?
           </h2>
           <p class="section-lead" style="max-width: 520px;">
-            Download the Early Access DMG for Apple silicon or grab your one-time license.
+            $9 USD one-time for Early Access on Apple silicon. Download the DMG from Gumroad right after paying.
           </p>
           <div class="hero-actions">
             <a
               class="btn btn--primary"
-              href="https://github.com/Mk9743900/buddy-site/releases/latest/download/Buddy-PLACEHOLDER.dmg"
+              href="https://mohdisrahar.gumroad.com/l/buddy-mac"
               data-magnetic
             >
-              Download for Mac
+              Buy for $9
             </a>
             <a
               class="btn btn--secondary"
-              href="https://PLACEHOLDER.lemonsqueezy.com/checkout"
+              href="./install.html"
               data-magnetic
             >
-              Buy Early Access
+              Read install guide
             </a>
           </div>
         </div>
@@ -1792,10 +1955,11 @@
             <h3 class="footer-col__title">Product</h3>
             <a href="#now">Now tab</a>
             <a href="#ai">On-device AI</a>
+            <a href="#popups">Notch pop-ups</a>
             <a href="#features">Features</a>
             <a href="#demo">Interactive Demo</a>
+            <a href="#coming-soon">Coming soon</a>
             <a href="#privacy">Privacy</a>
-            <a href="#requirements">Requirements</a>
             <a href="#pricing">Pricing</a>
           </div>
 
@@ -1815,8 +1979,8 @@
         </div>
 
         <div class="footer-bottom">
-          <span>Buddy for macOS</span>
-          <span>No trackers · No cookies · Runs locally on your Mac</span>
+          <span>Buddy is not affiliated with Apple, Anthropic or Google. Claude is a trademark of Anthropic.</span>
+          <span>No trackers · No cookies · Processed on your Mac</span>
         </div>
       </div>
     </footer>
@@ -1825,11 +1989,12 @@
     <script src="./vendor/lenis.min.js" defer></script>
     <script src="./vendor/gsap.min.js" defer></script>
     <script src="./vendor/ScrollTrigger.min.js" defer></script>
-    <script src="./js/main.js" defer></script>
-    <script src="./js/hero.js" defer></script>
-    <script src="./js/now-showcase.js" defer></script>
-    <script src="./js/ai-showcase.js" defer></script>
-    <script src="./js/story.js" defer></script>
-    <script src="./js/mini-demo.js" defer></script>
+    <script src="./js/main.js?v=2" defer></script>
+    <script src="./js/hero.js?v=2" defer></script>
+    <script src="./js/now-showcase.js?v=2" defer></script>
+    <script src="./js/ai-showcase.js?v=2" defer></script>
+    <script src="./js/popups.js?v=2" defer></script>
+    <script src="./js/story.js?v=2" defer></script>
+    <script src="./js/mini-demo.js?v=2" defer></script>
   </body>
 </html>

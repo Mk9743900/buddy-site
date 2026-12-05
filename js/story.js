@@ -13,13 +13,13 @@
   if (!beats.length || !scenes.length || !storyNotch) return;
 
   const captions = {
-    talk: "On-device voice · Hold Fn or Right Option",
+    talk: "Buddy talks back · Natural on-device voice",
     circle: "Circle mode · Hold Fn + Control",
-    clips: "Clips · Screenshots, downloads, clipboard & file shelf",
-    reminders: "Apple Reminders · Synced across Mac, iPhone & Apple Watch",
-    week: "Week view · Drag and drop, Daily notepad & routines",
+    clips: "Screenshot to Clips · Instant toast & file shelf",
+    reminders: "One double-click to Apple Reminders, Notes, or Calendar",
+    week: "Plan your day & Wrap up · Your colours in Workspace",
     focus: "Focus timer · Countdown on the closed notch",
-    glance: "Calendar, music & Claude / Antigravity usage on every monitor",
+    glance: "Calendar, music & optional Claude / Antigravity usage",
   };
 
   let activeBeat = "talk";

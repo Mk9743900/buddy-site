@@ -62,7 +62,6 @@
       requestAnimationFrame(raf);
     }
 
-    // Smooth anchor navigation via Lenis
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
       anchor.addEventListener("click", (e) => {
         const targetId = anchor.getAttribute("href");
@@ -70,7 +69,7 @@
         const el = document.querySelector(targetId);
         if (el) {
           e.preventDefault();
-          lenis.scrollTo(el, { offset: -48 });
+          lenis.scrollTo(el, { offset: -44 });
         }
       });
     });
@@ -142,26 +141,42 @@
   }
 
   // -------------------------------------------------------
-  // 5. Gentle Scroll Section Reveals (Non-blocking)
+  // 5. Guaranteed Non-Blocking Section Reveals (Never stay stuck invisible)
   // -------------------------------------------------------
-  if (!prefersReducedMotion && window.gsap && window.ScrollTrigger) {
-    document.querySelectorAll("[data-reveal]").forEach((el) => {
-      window.gsap.fromTo(
-        el,
-        { opacity: 0, y: 24 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.65,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 86%",
-            once: true,
-          },
+  const revealEls = Array.from(document.querySelectorAll("[data-reveal]"));
+  const showEl = (el) => el.classList.add("is-revealed");
+
+  if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+    revealEls.forEach(showEl);
+  } else {
+    document.documentElement.classList.add("reveal-ready");
+
+    const revealVisibleOrPassed = () => {
+      const limit = window.innerHeight + 100;
+      revealEls.forEach((el) => {
+        if (!el.classList.contains("is-revealed")) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= limit) showEl(el);
         }
-      );
-    });
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            showEl(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "120px 0px", threshold: 0.01 }
+    );
+
+    revealEls.forEach((el) => observer.observe(el));
+    revealVisibleOrPassed();
+    window.addEventListener("scroll", revealVisibleOrPassed, { passive: true });
+    window.addEventListener("hashchange", revealVisibleOrPassed);
   }
 
   // -------------------------------------------------------
@@ -175,4 +190,11 @@
       if (item) item.classList.toggle("is-open", !expanded);
     });
   });
+
+  // Refresh ScrollTrigger measurements once everything settles
+  if (window.ScrollTrigger) {
+    window.addEventListener("load", () => {
+      window.ScrollTrigger.refresh();
+    });
+  }
 })();

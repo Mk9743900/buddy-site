@@ -1,5 +1,18 @@
 /* Scroll-Storytelling Feature Stage, Circle Mode, Mini-Demo & Privacy Boundary */
 
+/* Non-blocking Reveal Animations */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.55s var(--ease-apple),
+    transform 0.55s var(--ease-apple);
+}
+
+.reveal-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* =========================================================
    SCROLL STORYTELLING SECTION (#features)
    ========================================================= */
@@ -7,24 +20,23 @@
 .story-shell {
   display: grid;
   grid-template-columns: 1fr 1.08fr;
-  gap: clamp(2rem, 5vw, 4.5rem);
+  gap: clamp(1.75rem, 4.5vw, 3.75rem);
   align-items: start;
 }
 
 .story-steps {
   display: flex;
   flex-direction: column;
-  gap: clamp(1.25rem, 3vh, 2rem);
+  gap: 1rem;
 }
 
 .story-beat {
-  background: transparent;
+  background: rgba(255, 255, 255, 0.018);
   border-radius: var(--radius-panel);
-  padding: clamp(1.35rem, 2.8vw, 2rem);
-  opacity: 0.42;
-  transition: opacity 0.35s var(--ease-apple),
-    background-color 0.35s var(--ease-apple),
-    transform 0.35s var(--ease-apple);
+  padding: clamp(1.15rem, 2.4vw, 1.6rem);
+  opacity: 0.72;
+  transition: opacity 0.3s var(--ease-apple),
+    background-color 0.3s var(--ease-apple);
 }
 
 .story-beat.is-active {
@@ -72,13 +84,13 @@
     #040407 100%
   );
   border-radius: 30px;
-  padding: 0 1.5rem 1.75rem;
-  min-height: 450px;
+  padding: 0 1.5rem 1.5rem;
+  min-height: 360px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1.15rem;
   position: relative;
   overflow: hidden;
   box-shadow: var(--panel-shadow);
@@ -634,12 +646,11 @@
     #030306 100%
   );
   border-radius: 30px;
-  padding: 0 1.4rem 1.6rem;
-  min-height: 410px;
+  padding: 0 1.35rem 1.4rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.15rem;
+  gap: 1rem;
   position: relative;
   overflow: hidden;
   box-shadow: var(--panel-shadow);
@@ -687,12 +698,11 @@
 }
 
 .ai-stage__workspace {
-  flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 0.85rem;
-  min-height: 245px;
+  gap: 0.75rem;
+  min-height: 190px;
 }
 
 /* Mock Safari Window */
@@ -821,11 +831,193 @@
 }
 
 /* =========================================================
+   POP-UPS THAT DROP FROM THE NOTCH (#popups)
+   ========================================================= */
+
+.popup-stage {
+  max-width: 820px;
+  margin-inline: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.popup-mac-top {
+  width: 100%;
+  background: radial-gradient(
+    ellipse 68% 72% at 50% 10%,
+    rgba(79, 140, 255, 0.16) 0%,
+    #09090e 58%,
+    #040407 100%
+  );
+  border-radius: 26px;
+  padding-bottom: 1.75rem;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  box-shadow: var(--panel-shadow);
+}
+
+.popup-menubar {
+  width: 100%;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 1.15rem;
+  border-radius: 14px 14px 0 0;
+  background: rgba(255, 255, 255, 0.035);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  position: relative;
+}
+
+.popup-top-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  height: 34px;
+  border-radius: 0 0 16px 16px;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.popup-drop-pill {
+  margin-top: 14px;
+  width: min(460px, calc(100% - 2rem));
+  background: #0d0d14;
+  border-radius: 26px;
+  padding: 16px 18px;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.9),
+    0 10px 36px rgba(79, 140, 255, 0.16);
+  transform-origin: top center;
+  will-change: transform, opacity;
+}
+
+.popup-variant {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.popup-variant.is-active {
+  display: flex;
+}
+
+.popup-variant__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.popup-variant__title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.popup-variant__sub {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+/* Rich 4-item Clips Grid */
+.clips-items-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+
+.clips-item-chip {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.clips-item-chip__name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.clips-item-chip__meta {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+/* =========================================================
+   COMING SOON SECTION (#coming-soon)
+   ========================================================= */
+
+.coming-soon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0.34rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.coming-soon-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.15rem;
+}
+
+.coming-soon-card {
+  background: var(--bg-elevated-1);
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.coming-soon-card__tag {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.coming-soon-card__title {
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.coming-soon-card__copy {
+  font-size: 0.92rem;
+  line-height: 1.58;
+  color: var(--text-secondary);
+}
+
+/* =========================================================
    RESPONSIVE STORY, DEMO & PRIVACY
    ========================================================= */
 
 @media (max-width: 860px) {
-  .ai-layout {
+  .ai-layout,
+  .coming-soon-grid {
     grid-template-columns: 1fr;
   }
 
@@ -860,6 +1052,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .reveal-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
   .voice-bars span,
   .music-waves span,
   .clips-flying-shot,
@@ -868,7 +1066,8 @@
   }
 
   .safari-mock,
-  .music-mock {
+  .music-mock,
+  .popup-drop-pill {
     transition: none;
   }
 

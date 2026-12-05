@@ -45,7 +45,7 @@
   /* Layout & Spacing */
   --container-max: 1120px;
   --gutter: clamp(1.25rem, 4vw, 3rem);
-  --section-pad: clamp(5rem, 11vh, 8.5rem);
+  --section-pad: clamp(3.25rem, 6.5vh, 5rem);
 
   /* Motion */
   --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
