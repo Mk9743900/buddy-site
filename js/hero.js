@@ -122,7 +122,7 @@
       height: startH,
       y: 0,
       borderRadius: isMobile() ? "0px 0px 14px 14px" : "0px 0px 16px 16px",
-      boxShadow: "0 0 0 0 rgba(79,140,255,0)",
+      boxShadow: "0 0 0 0 rgba(255,122,47,0)",
     });
     if (breathHalo) gsap.set(breathHalo, { opacity: 0, scale: 0.9 });
     if (islandPill) gsap.set(islandPill, { opacity: 0, scale: 0.94 });
@@ -164,7 +164,7 @@
           height: islandH,
           borderRadius: 26,
           boxShadow:
-            "0 20px 50px rgba(0, 0, 0, 0.85), 0 0 32px rgba(79, 140, 255, 0.24)",
+            "0 20px 50px rgba(0, 0, 0, 0.85), 0 0 32px rgba(255, 122, 47, 0.24)",
           duration: 0.48,
           ease: "back.out(1.2)",
         },
@@ -187,7 +187,7 @@
           height: targetH,
           borderRadius: 28,
           boxShadow:
-            "0 30px 90px rgba(0, 0, 0, 0.9), 0 12px 44px rgba(79, 140, 255, 0.11)",
+            "0 30px 90px rgba(0, 0, 0, 0.9), 0 12px 44px rgba(255, 122, 47, 0.11)",
           duration: 0.54,
           ease: "power4.out",
         },

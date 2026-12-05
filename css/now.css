@@ -27,8 +27,8 @@
   transform: translateX(-50%);
   background: radial-gradient(
     ellipse 64% 58% at 50% 34%,
-    rgba(79, 140, 255, 0.14) 0%,
-    rgba(79, 140, 255, 0.04) 50%,
+    rgba(255, 122, 47, 0.14) 0%,
+    rgba(255, 122, 47, 0.04) 50%,
     rgba(0, 0, 0, 0) 78%
   );
   pointer-events: none;
@@ -79,14 +79,14 @@
 }
 
 .now-closed-notch.is-hovered {
-  box-shadow: 0 0 28px rgba(79, 140, 255, 0.4);
+  box-shadow: 0 0 28px rgba(255, 122, 47, 0.38);
 }
 
 .now-closed-notch__cam {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: radial-gradient(circle at 38% 35%, #2b3c66 0%, #0d111b 65%, #030408 100%);
+  background: radial-gradient(circle at 38% 35%, #3c342e 0%, #151210 65%, #060504 100%);
 }
 
 .now-closed-notch__timer {
@@ -123,7 +123,7 @@
   border-radius: 28px;
   padding: 18px 20px 20px;
   box-shadow: 0 32px 96px rgba(0, 0, 0, 0.92),
-    0 12px 44px rgba(79, 140, 255, 0.1);
+    0 12px 44px rgba(255, 122, 47, 0.1);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -164,7 +164,7 @@
 }
 
 .now-tab[aria-selected="true"] {
-  background: rgba(79, 140, 255, 0.2);
+  background: rgba(255, 122, 47, 0.2);
   color: var(--accent-text);
   font-weight: 600;
 }
@@ -283,7 +283,7 @@
   height: 52px;
   border-radius: 12px;
   flex-shrink: 0;
-  background: radial-gradient(circle at 30% 25%, #659bff 0%, #274a9e 48%, #101425 100%);
+  background: radial-gradient(circle at 30% 25%, #ff9352 0%, #9c4014 52%, #1d110c 100%);
   display: grid;
   place-items: center;
   color: rgba(255, 255, 255, 0.86);
@@ -355,7 +355,7 @@
 }
 
 .now-icon-btn--accent {
-  background: rgba(79, 140, 255, 0.22);
+  background: rgba(255, 122, 47, 0.22);
   color: var(--accent-text);
 }
 
@@ -461,7 +461,7 @@
 }
 
 .now-shortcut:hover {
-  background: rgba(79, 140, 255, 0.14);
+  background: rgba(255, 122, 47, 0.14);
   color: var(--text-primary);
   transform: translateY(-1px);
 }
@@ -499,10 +499,10 @@
 .now-mirror-btn.is-live {
   background: radial-gradient(
     circle at 50% 35%,
-    rgba(79, 140, 255, 0.22) 0%,
-    rgba(22, 28, 46, 0.92) 70%
+    rgba(255, 122, 47, 0.2) 0%,
+    rgba(30, 20, 16, 0.92) 70%
   );
-  box-shadow: inset 0 0 28px rgba(79, 140, 255, 0.18);
+  box-shadow: inset 0 0 28px rgba(255, 122, 47, 0.18);
 }
 
 .now-mirror-status {
@@ -581,7 +581,7 @@
   margin-top: clamp(2rem, 4.5vh, 3rem);
   padding: 1rem 1.5rem;
   border-radius: var(--radius-pill);
-  background: rgba(79, 140, 255, 0.08);
+  background: rgba(255, 122, 47, 0.1);
   color: var(--accent-text);
   text-align: center;
   font-size: 0.94rem;

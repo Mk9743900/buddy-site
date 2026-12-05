@@ -119,12 +119,12 @@ a {
 .btn--primary {
   background-color: var(--accent);
   color: var(--accent-ink);
-  box-shadow: 0 12px 34px rgba(79, 140, 255, 0.28);
+  box-shadow: 0 12px 34px rgba(255, 122, 47, 0.28);
 }
 
 .btn--primary:hover {
-  background-color: #659bff;
-  box-shadow: 0 16px 40px rgba(79, 140, 255, 0.4);
+  background-color: #ff914d;
+  box-shadow: 0 16px 40px rgba(255, 122, 47, 0.4);
 }
 
 .btn--secondary {
@@ -165,8 +165,8 @@ a {
   transform: translateX(-50%);
   background: radial-gradient(
     circle at 50% 45%,
-    rgba(79, 140, 255, 0.28) 0%,
-    rgba(28, 56, 122, 0.1) 48%,
+    rgba(255, 122, 47, 0.24) 0%,
+    rgba(138, 56, 20, 0.09) 48%,
     rgba(0, 0, 0, 0) 76%
   );
   animation: ambientDrift 18s ease-in-out infinite alternate;
@@ -177,7 +177,7 @@ a {
   right: -120px;
   background: radial-gradient(
     circle,
-    rgba(79, 140, 255, 0.14) 0%,
+    rgba(255, 122, 47, 0.13) 0%,
     rgba(0, 0, 0, 0) 72%
   );
   animation: ambientDriftSecondary 24s ease-in-out infinite alternate;
@@ -192,8 +192,8 @@ a {
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(79, 140, 255, 0.085) 0%,
-    rgba(79, 140, 255, 0.02) 40%,
+    rgba(255, 122, 47, 0.085) 0%,
+    rgba(255, 122, 47, 0.02) 40%,
     rgba(0, 0, 0, 0) 72%
   );
   pointer-events: none;

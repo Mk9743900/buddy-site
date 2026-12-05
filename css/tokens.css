@@ -1,4 +1,4 @@
-/* Buddy Design Tokens — Pure Black, Soft Grey, Electric Blue (#4F8CFF) */
+/* Buddy Design Tokens — Pure Black, Soft Grey, Buddy Orange (#FF7A2F) */
 
 :root {
   /* Core Surface Palette (no visible borders — depth by subtle luminance only) */
@@ -14,21 +14,21 @@
   --text-secondary: #a1a1aa;
   --text-muted: #7c7c88;
 
-  /* Single Brand Accent */
-  --accent: #4f8cff;
-  --accent-soft: rgba(79, 140, 255, 0.15);
-  --accent-text: #a9c7ff;
-  --accent-ink: #050914;
+  /* Single Brand Accent — Buddy Orange */
+  --accent: #ff7a2f;
+  --accent-soft: rgba(255, 122, 47, 0.16);
+  --accent-text: #ffb380;
+  --accent-ink: #090604;
 
   /* Custom Card Colour Swatches for Buddy Demo */
   --card-tint-default: #14141c;
-  --card-tint-blue: rgba(79, 140, 255, 0.13);
+  --card-tint-blue: rgba(255, 122, 47, 0.14);
   --card-tint-mint: rgba(86, 194, 147, 0.13);
   --card-tint-amber: rgba(226, 164, 75, 0.14);
 
   /* Soft Ambient Elevation (zero hairline borders) */
   --panel-shadow: 0 30px 90px rgba(0, 0, 0, 0.9),
-    0 12px 44px rgba(79, 140, 255, 0.11);
+    0 12px 44px rgba(255, 122, 47, 0.11);
   --card-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
 
   /* Radii */

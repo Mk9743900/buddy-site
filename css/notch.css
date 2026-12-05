@@ -46,8 +46,8 @@
   transform: translateX(-50%);
   background: radial-gradient(
     ellipse 62% 58% at 50% 24%,
-    rgba(79, 140, 255, 0.16) 0%,
-    rgba(79, 140, 255, 0.04) 48%,
+    rgba(255, 122, 47, 0.15) 0%,
+    rgba(255, 122, 47, 0.04) 48%,
     rgba(0, 0, 0, 0) 78%
   );
   pointer-events: none;
@@ -65,8 +65,8 @@
   border-radius: 999px;
   background: radial-gradient(
     ellipse at center,
-    rgba(79, 140, 255, 0.48) 0%,
-    rgba(79, 140, 255, 0) 72%
+    rgba(255, 122, 47, 0.45) 0%,
+    rgba(255, 122, 47, 0) 72%
   );
   filter: blur(14px);
   opacity: 0;
@@ -210,7 +210,7 @@
 }
 
 .panel-tab[aria-selected="true"] {
-  background: rgba(79, 140, 255, 0.2);
+  background: rgba(255, 122, 47, 0.2);
   color: var(--accent-text);
   font-weight: 600;
 }
@@ -323,8 +323,8 @@
   gap: 0.5rem;
   padding: 0.55rem 0.75rem;
   border-radius: 12px;
-  background: rgba(79, 140, 255, 0.1);
-  color: #bfd5ff;
+  background: rgba(255, 122, 47, 0.12);
+  color: #ffd0b0;
   font-size: 0.84rem;
 }
 
@@ -346,7 +346,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: rgba(79, 140, 255, 0.75);
+  background: rgba(255, 122, 47, 0.82);
   flex-shrink: 0;
 }
 
@@ -395,12 +395,12 @@
 }
 
 .micro-btn--accent {
-  background: rgba(79, 140, 255, 0.18);
+  background: rgba(255, 122, 47, 0.2);
   color: var(--accent-text);
 }
 
 .micro-btn--accent:hover {
-  background: rgba(79, 140, 255, 0.28);
+  background: rgba(255, 122, 47, 0.3);
   color: var(--text-primary);
 }
 
@@ -452,7 +452,7 @@
   border-radius: 12px;
   background: linear-gradient(
     135deg,
-    rgba(79, 140, 255, 0.16) 0%,
+    rgba(255, 122, 47, 0.16) 0%,
     rgba(255, 255, 255, 0.035) 100%
   );
   display: flex;
@@ -465,7 +465,7 @@
 .clip-shelf-drop {
   height: 100%;
   border-radius: 14px;
-  background: rgba(79, 140, 255, 0.07);
+  background: rgba(255, 122, 47, 0.08);
   display: flex;
   flex-direction: column;
   align-items: center;

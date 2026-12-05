@@ -79,7 +79,7 @@
 .story-stage {
   background: radial-gradient(
     ellipse 80% 70% at 50% 15%,
-    rgba(79, 140, 255, 0.14) 0%,
+    rgba(255, 122, 47, 0.14) 0%,
     #08080c 58%,
     #040407 100%
   );
@@ -244,8 +244,8 @@
 }
 
 .circle-answer-bubble {
-  background: rgba(79, 140, 255, 0.14);
-  color: #d6e4ff;
+  background: rgba(255, 122, 47, 0.15);
+  color: #ffd6ba;
   border-radius: 16px;
   padding: 0.85rem 1rem;
   font-size: 0.9rem;
@@ -387,7 +387,7 @@
   background: #252532;
 }
 .swatch-btn--blue {
-  background: #4f8cff;
+  background: #ff7a2f;
 }
 .swatch-btn--mint {
   background: #56c293;
@@ -478,11 +478,11 @@
 }
 
 .demo-day-drop.is-drag-over {
-  background: rgba(79, 140, 255, 0.14);
+  background: rgba(255, 122, 47, 0.15);
 }
 
 .demo-draggable-task {
-  background: rgba(79, 140, 255, 0.16);
+  background: rgba(255, 122, 47, 0.16);
   border-radius: 11px;
   padding: 0.6rem 0.7rem;
   font-size: 0.84rem;
@@ -529,7 +529,7 @@
   padding: clamp(2rem, 5vw, 3.5rem);
   background: radial-gradient(
     circle at 50% 50%,
-    rgba(79, 140, 255, 0.12) 0%,
+    rgba(255, 122, 47, 0.12) 0%,
     rgba(13, 14, 21, 0.92) 55%,
     rgba(5, 5, 8, 1) 100%
   );
@@ -552,17 +552,17 @@
   position: absolute;
   inset: 0;
   border-radius: 26px;
-  box-shadow: inset 0 0 42px rgba(79, 140, 255, 0.14);
+  box-shadow: inset 0 0 42px rgba(255, 122, 47, 0.14);
   pointer-events: none;
   animation: boundaryPulse 4s ease-in-out infinite alternate;
 }
 
 @keyframes boundaryPulse {
   0% {
-    box-shadow: inset 0 0 24px rgba(79, 140, 255, 0.08);
+    box-shadow: inset 0 0 24px rgba(255, 122, 47, 0.08);
   }
   100% {
-    box-shadow: inset 0 0 56px rgba(79, 140, 255, 0.22);
+    box-shadow: inset 0 0 56px rgba(255, 122, 47, 0.22);
   }
 }
 
@@ -592,7 +592,7 @@
   text-align: center;
   padding: 0.65rem 1rem;
   border-radius: var(--radius-pill);
-  background: rgba(79, 140, 255, 0.12);
+  background: rgba(255, 122, 47, 0.12);
   color: var(--accent-text);
   font-size: 0.86rem;
   font-weight: 500;
@@ -641,7 +641,7 @@
 .ai-stage {
   background: radial-gradient(
     ellipse 75% 70% at 50% 18%,
-    rgba(79, 140, 255, 0.14) 0%,
+    rgba(255, 122, 47, 0.14) 0%,
     #07070b 60%,
     #030306 100%
   );
@@ -778,7 +778,7 @@
 
 /* Mock Apple Music Now-Playing Strip */
 .music-mock {
-  background: rgba(79, 140, 255, 0.11);
+  background: rgba(255, 122, 47, 0.11);
   border-radius: 16px;
   padding: 0.75rem 1rem;
   display: flex;
@@ -848,7 +848,7 @@
   width: 100%;
   background: radial-gradient(
     ellipse 68% 72% at 50% 10%,
-    rgba(79, 140, 255, 0.16) 0%,
+    rgba(255, 122, 47, 0.16) 0%,
     #09090e 58%,
     #040407 100%
   );
@@ -898,7 +898,7 @@
   border-radius: 26px;
   padding: 16px 18px;
   box-shadow: 0 28px 72px rgba(0, 0, 0, 0.9),
-    0 10px 36px rgba(79, 140, 255, 0.16);
+    0 10px 36px rgba(255, 122, 47, 0.16);
   transform-origin: top center;
   will-change: transform, opacity;
 }
