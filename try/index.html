@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Try Buddy on Your Mac — Interactive Notch Demo</title>
+    <meta
+      name="description"
+      content="Try Buddy in full screen right in your browser: hover the MacBook notch, explore Now, Workspace, Clips, Week, and Settings, and see Dynamic Island-style pop-ups."
+    />
+    <meta name="theme-color" content="#000000" />
+    <link rel="canonical" href="https://mk9743900.github.io/buddy-site/try/" />
+    <meta property="og:title" content="Try Buddy on Your Mac — Interactive Demo" />
+    <meta
+      property="og:description"
+      content="Interactive full-screen browser demo of Buddy inside your Mac’s notch."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mk9743900.github.io/buddy-site/try/" />
+    <meta property="og:image" content="https://mk9743900.github.io/buddy-site/assets/og-cover.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/tokens.css?v=3" />
+    <link rel="stylesheet" href="../css/base.css?v=3" />
+    <link rel="stylesheet" href="../css/layout.css?v=3" />
+    <link rel="stylesheet" href="../css/notch.css?v=3" />
+    <link rel="stylesheet" href="../css/now.css?v=3" />
+    <link rel="stylesheet" href="../css/animations.css?v=3" />
+    <link rel="stylesheet" href="../css/try.css?v=3" />
+  </head>
+  <body class="try-body">
+    <a class="skip-link" href="#try-main">Skip to interactive demo</a>
+
+    <div class="ambient-stage" aria-hidden="true">
+      <div class="ambient-orb ambient-orb--primary"></div>
+      <div class="ambient-orb ambient-orb--secondary"></div>
+    </div>
+
+    <!-- Intro Gate (Requires click for browser Fullscreen API) -->
+    <main id="try-main" class="try-intro" data-try-intro>
+      <div class="try-intro__card">
+        <span class="try-intro__badge">Interactive browser preview</span>
+        <h1 class="try-intro__title">Try Buddy on your Mac.</h1>
+        <p class="try-intro__lead">
+          Enter full screen to blend a black notch into the top of your MacBook display (or view a notch mockup on any screen). Hover the notch to open Buddy, switch tabs by hovering, and watch reminders drop down like Dynamic Island.
+        </p>
+
+        <div class="try-intro__actions">
+          <button type="button" class="btn btn--primary" data-try-enter>
+            Enter full screen to try Buddy
+          </button>
+          <button type="button" class="btn btn--secondary" data-try-preview-inline>
+            Try without full screen
+          </button>
+        </div>
+
+        <p class="try-intro__note">
+          Press <kbd class="kbd">Esc</kbd> anytime to exit full screen. No camera, microphone, or system access is requested.
+        </p>
+      </div>
+    </main>
+
+    <!-- Full-Screen Interactive Notch Stage -->
+    <section class="try-stage" data-try-stage aria-label="Interactive Buddy notch demo">
+      <div class="try-notch-shell-wrap" data-try-hover-zone>
+        <div class="try-menubar">
+          <div class="try-menubar__left">
+            <span>Buddy</span>
+            <span>Demo mode</span>
+          </div>
+
+          <!-- Top-Center Pure Black Notch -->
+          <button
+            type="button"
+            class="try-notch-trigger"
+            aria-expanded="false"
+            aria-controls="try-panel"
+            aria-label="Hover or click notch to open Buddy"
+            data-try-notch
+          >
+            <span class="try-notch-trigger__cam" aria-hidden="true"></span>
+            <span class="try-notch-trigger__label">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span data-try-closed-timer>25:00</span>
+            </span>
+          </button>
+
+          <div class="try-menubar__right">
+            <span>Hover notch to open</span>
+          </div>
+        </div>
+
+        <!-- Periodic Dynamic Island Pop-Up -->
+        <div class="try-popup" data-try-popup role="status" aria-live="polite">
+          <span class="try-popup__text" data-try-popup-text>Reminder: Stand-up in 5 min</span>
+          <div class="reminder-actions">
+            <button type="button" class="micro-btn micro-btn--accent" data-try-popup-action="done">
+              Done
+            </button>
+            <button type="button" class="micro-btn" data-try-popup-action="snooze">
+              Snooze
+            </button>
+          </div>
+        </div>
+
+        <!-- Expanded 5-Tab Buddy Panel -->
+        <div id="try-panel" class="try-panel" data-try-panel data-card-theme="default">
+          <div class="try-panel__top">
+            <div class="try-tabs" role="tablist" aria-label="Buddy demo tabs">
+              <button class="try-tab" role="tab" aria-selected="true" data-try-tab="now">
+                Now
+              </button>
+              <button class="try-tab" role="tab" aria-selected="false" tabindex="-1" data-try-tab="workspace">
+                Workspace
+              </button>
+              <button class="try-tab" role="tab" aria-selected="false" tabindex="-1" data-try-tab="clips">
+                Clips
+              </button>
+              <button class="try-tab" role="tab" aria-selected="false" tabindex="-1" data-try-tab="week">
+                Week
+              </button>
+              <button class="try-tab" role="tab" aria-selected="false" tabindex="-1" data-try-tab="settings">
+                Settings
+              </button>
+            </div>
+
+            <div class="now-glance">
+              <span>2 tasks due today</span>
+              <button type="button" class="try-toggle" data-try-pin>Pin open</button>
+            </div>
+          </div>
+
+          <!-- Tab 1: Now -->
+          <div class="try-view is-active" role="tabpanel" data-try-view="now">
+            <div class="try-grid">
+              <article class="try-card">
+                <div class="now-card__head">
+                  <span class="now-card__title">Music</span>
+                  <span class="now-card__sub" data-try-track-app>Apple Music</span>
+                </div>
+                <div class="now-music-row">
+                  <div class="now-album-art" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <path d="M9 18V6l10-2v12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                      <circle cx="6.5" cy="18" r="2.5" stroke="currentColor" stroke-width="1.8"/>
+                      <circle cx="16.5" cy="16" r="2.5" stroke="currentColor" stroke-width="1.8"/>
+                    </svg>
+                  </div>
+                  <div class="now-track-meta">
+                    <span class="now-track-title" data-try-track-title>Midnight Focus</span>
+                    <span class="now-track-artist" data-try-track-artist>Sora Takahashi</span>
+                  </div>
+                </div>
+                <div class="now-progress-track" aria-hidden="true">
+                  <div class="now-progress-fill" style="width: 62%;"></div>
+                </div>
+                <div class="reminder-actions">
+                  <button type="button" class="micro-btn micro-btn--accent" data-try-music-play>Pause</button>
+                  <button type="button" class="micro-btn" data-try-music-next>Next</button>
+                </div>
+              </article>
+
+              <article class="try-card">
+                <div class="now-card__head">
+                  <span class="now-card__title">Mini calendar &amp; Tasks</span>
+                  <span class="now-card__sub">Today</span>
+                </div>
+                <div class="now-cal-list">
+                  <div class="now-cal-item">
+                    <span><span class="now-cal-time">10:00</span>Stand-up in 5 min</span>
+                    <span class="micro-btn micro-btn--accent">Join</span>
+                  </div>
+                  <div class="now-cal-item">
+                    <span><span class="now-cal-time">1:30</span>Design review</span>
+                  </div>
+                  <div class="now-cal-item">
+                    <span><span class="now-cal-time">5:00</span>Call mom</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="try-card">
+                <div class="now-card__head">
+                  <span class="now-card__title">Focus timer</span>
+                  <button type="button" class="micro-btn micro-btn--accent" data-try-focus-toggle>Start</button>
+                </div>
+                <div style="font-size: 1.6rem; font-weight: 700;" data-try-focus-display>25:00</div>
+                <div class="now-presets">
+                  <button type="button" class="sound-pill" data-try-preset="15">15m</button>
+                  <button type="button" class="sound-pill is-active" data-try-preset="25">25m</button>
+                  <button type="button" class="sound-pill" data-try-preset="45">45m</button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Tab 2: Workspace -->
+          <div class="try-view" role="tabpanel" data-try-view="workspace">
+            <div class="try-grid">
+              <article class="try-card">
+                <div class="now-card__head">
+                  <span class="now-card__title">Buddy talks back</span>
+                  <button type="button" class="micro-btn micro-btn--accent" data-try-talk-btn>Simulate Fn</button>
+                </div>
+                <div class="voice-reply" data-try-talk-out>
+                  “Stand-up in 5 min — remind me”
+                </div>
+                <span class="now-card__sub">Simulated preview · no mic access</span>
+              </article>
+
+              <article class="try-card">
+                <div class="now-card__head">
+                  <span class="now-card__title">Daily notepad</span>
+                  <span class="now-card__sub">Saved locally</span>
+                </div>
+                <label class="sr-only" for="try-notepad-input">Demo notepad</label>
+                <textarea id="try-notepad-input" class="now-note-area" rows="3">Plan your day:
+• Stand-up in 5 min
+• Ship Buddy launch polish</textarea>
+              </article>
+
+              <article class="try-card">
+                <div class="now-card__head">
+                  <span class="now-card__title">Tasks</span>
+                  <span class="now-card__sub">Reminders sync</span>
+                </div>
+                <div class="notepad-lines">
+                  <div class="notepad-line"><span class="notepad-check"></span><span>Stand-up in 5 min</span></div>
+                  <div class="notepad-line"><span class="notepad-check"></span><span>Call mom · 5:00 PM</span></div>
+                  <div class="notepad-line"><span class="notepad-check"></span><span>Wrap up at 6:00 PM</span></div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Tab 3: Clips -->
+          <div class="try-view" role="tabpanel" data-try-view="clips">
+            <div class="try-grid">
+              <article class="try-card">
+                <div class="now-card__head">
+                  <span class="now-card__title">Recent captures</span>
+                  <span class="now-card__sub">4 items</span>
+                </div>
+                <div class="notepad-lines">
+                  <div class="notepad-line"><span class="notepad-check"></span><span>Screen Shot 2026-12-06.png</span></div>
+                  <div class="notepad-line"><span class="notepad-check"></span><span>Product-Brief.pdf</span></div>
+                  <div class="notepad-line"><span class="notepad-check"></span><span>“Hold Fn to talk locally”</span></div>
+                </div>
+              </article>
+
+              <article class="try-card">
+                <div class="now-card__head">
+                  <span class="now-card__title">File shelf</span>
+                  <button type="button" class="micro-btn micro-btn--accent" data-try-park-btn>Park sample</button>
+                </div>
+                <div class="notepad-lines" data-try-shelf>
+                  <div class="notepad-line"><span class="notepad-check"></span><span>Design-Notes.md</span></div>
+                </div>
+              </article>
+
+              <article class="try-card">
+                <div class="now-card__head">
+                  <span class="now-card__title">Clipboard</span>
+                </div>
+                <p class="now-card__sub">
+                  Screenshots, recent downloads, and copied snippets stay organized right inside your notch.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Tab 4: Week -->
+          <div class="try-view" role="tabpanel" data-try-view="week">
+            <div class="demo-week-grid">
+              <div class="demo-day-drop" data-try-week-col>
+                <span class="week-col__day">Mon</span>
+                <div class="demo-draggable-task">
+                  <span>Stand-up · 10:00 AM</span>
+                  <button type="button" class="demo-task-move" data-try-move-task>Move →</button>
+                </div>
+              </div>
+              <div class="demo-day-drop" data-try-week-col>
+                <span class="week-col__day">Tue</span>
+                <div class="demo-draggable-task">
+                  <span>Call mom · 5:00 PM</span>
+                  <button type="button" class="demo-task-move" data-try-move-task>Move →</button>
+                </div>
+              </div>
+              <div class="demo-day-drop" data-try-week-col>
+                <span class="week-col__day">Wed</span>
+              </div>
+              <div class="demo-day-drop" data-try-week-col>
+                <span class="week-col__day">Thu</span>
+              </div>
+              <div class="demo-day-drop" data-try-week-col>
+                <span class="week-col__day">Fri</span>
+                <div class="demo-draggable-task">
+                  <span>Wrap up routine</span>
+                  <button type="button" class="demo-task-move" data-try-move-task>Move →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 5: Settings -->
+          <div class="try-view" role="tabpanel" data-try-view="settings">
+            <div class="try-settings-list">
+              <div class="try-setting-row">
+                <div>
+                  <div class="now-card__title">Hover to switch tabs</div>
+                  <div class="now-card__sub">Move pointer across tabs to switch immediately</div>
+                </div>
+                <button type="button" class="try-toggle is-on" data-try-setting-hover>On</button>
+              </div>
+
+              <div class="try-setting-row">
+                <div>
+                  <div class="now-card__title">Plan your day &amp; Wrap up</div>
+                  <div class="now-card__sub">9:00 AM morning prompt · 6:00 PM wrap-up</div>
+                </div>
+                <button type="button" class="try-toggle is-on" data-try-setting-toggle>On</button>
+              </div>
+
+              <div class="try-setting-row">
+                <div>
+                  <div class="now-card__title">Optional Claude usage meter</div>
+                  <div class="now-card__sub">Off by default · uses existing Claude Code login</div>
+                </div>
+                <button type="button" class="try-toggle" data-try-setting-toggle>Off</button>
+              </div>
+
+              <div class="try-setting-row">
+                <div>
+                  <div class="now-card__title">Your colours</div>
+                  <div class="now-card__sub">Card colour accent</div>
+                </div>
+                <div class="swatch-group">
+                  <button type="button" class="swatch-btn swatch-btn--default" aria-label="Default dark" data-try-theme="default"></button>
+                  <button type="button" class="swatch-btn swatch-btn--blue" aria-label="Buddy orange" data-try-theme="orange"></button>
+                  <button type="button" class="swatch-btn swatch-btn--mint" aria-label="Mint" data-try-theme="mint"></button>
+                  <button type="button" class="swatch-btn swatch-btn--amber" aria-label="Amber" data-try-theme="amber"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center Guidance When Panel Is Closed -->
+      <div class="try-canvas-hint" data-try-hint>
+        <h2 class="try-canvas-hint__title">Move your cursor to the notch at the top.</h2>
+        <p class="try-canvas-hint__sub">
+          Hover (or tap on mobile) to spring open Buddy’s panel, hover across tabs to switch views, or wait a few seconds for a reminder pop-up to drop from the notch.
+        </p>
+        <button type="button" class="micro-btn micro-btn--accent" data-try-trigger-popup>
+          Trigger sample pop-up now
+        </button>
+      </div>
+    </section>
+
+    <!-- Always-Visible Exit & Buy for $9 Controls -->
+    <div class="try-corner-bar">
+      <button type="button" class="try-corner-exit" data-try-exit>
+        Back home
+      </button>
+      <a class="try-corner-buy" href="https://mohdisrahar.gumroad.com/l/buddy-mac">
+        Buy for $9
+      </a>
+    </div>
+
+    <script src="../vendor/gsap.min.js" defer></script>
+    <script src="../js/try.js?v=4" defer></script>
+  </body>
+</html>
