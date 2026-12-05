@@ -1012,12 +1012,201 @@
 }
 
 /* =========================================================
+   AI LIMITS HIGHLIGHT SECTION (#usage-meters)
+   ========================================================= */
+
+.usage-stage {
+  max-width: 860px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.usage-mac-frame {
+  width: 100%;
+  background: radial-gradient(
+    ellipse 68% 72% at 50% 10%,
+    rgba(255, 122, 47, 0.16) 0%,
+    #09090e 58%,
+    #040407 100%
+  );
+  border-radius: 28px;
+  padding-bottom: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  box-shadow: var(--panel-shadow);
+}
+
+.usage-menubar {
+  width: 100%;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 1.2rem;
+  border-radius: 14px 14px 0 0;
+  background: rgba(255, 255, 255, 0.035);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  position: relative;
+}
+
+/* Notch containing Claude Draining Asterisk + Antigravity Meter */
+.usage-notch-pill {
+  margin-top: -4px;
+  width: min(460px, calc(100% - 2rem));
+  background: #000000;
+  border-radius: 24px;
+  padding: 16px 22px;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.92),
+    0 8px 34px rgba(255, 122, 47, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.usage-meter-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 6px 10px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: opacity 0.25s ease, background-color 0.2s ease;
+}
+
+.usage-meter-item:hover,
+.usage-meter-item:focus-visible {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.usage-meter-item.is-dimmed {
+  opacity: 0.34;
+}
+
+.claude-asterisk-svg {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.usage-wave-surface {
+  animation: liquidSway 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes liquidSway {
+  0% {
+    transform: translateX(-2px);
+  }
+  100% {
+    transform: translateX(2px);
+  }
+}
+
+.usage-meter-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.usage-meter-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.usage-meter-hint {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+/* Hover / Tap Percentage Tooltip */
+.usage-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  transform: translateX(-50%) translateY(6px);
+  background: #14141d;
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease-apple),
+    transform 0.2s var(--ease-apple);
+}
+
+.usage-meter-item:hover .usage-tooltip,
+.usage-meter-item:focus-visible .usage-tooltip,
+.usage-meter-item.is-tooltip-pinned .usage-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Antigravity Horizontal Meter beside Asterisk */
+.ag-meter-bar {
+  width: 112px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 122, 47, 0.16);
+  overflow: hidden;
+}
+
+.ag-meter-fill {
+  height: 100%;
+  width: 18%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.usage-explain-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: clamp(1.75rem, 4vh, 2.5rem);
+}
+
+.usage-explain-card {
+  background: var(--bg-elevated-1);
+  border-radius: var(--radius-card);
+  padding: 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.usage-explain-card__title {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.usage-explain-card__copy {
+  font-size: 0.93rem;
+  line-height: 1.58;
+  color: var(--text-secondary);
+}
+
+/* =========================================================
    RESPONSIVE STORY, DEMO & PRIVACY
    ========================================================= */
 
 @media (max-width: 860px) {
   .ai-layout,
-  .coming-soon-grid {
+  .coming-soon-grid,
+  .usage-explain-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1051,6 +1240,19 @@
   }
 }
 
+@media (max-width: 560px) {
+  .usage-notch-pill {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    padding: 14px 16px;
+  }
+
+  .ag-meter-bar {
+    width: 100%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal-ready [data-reveal] {
     opacity: 1;
@@ -1061,8 +1263,16 @@
   .voice-bars span,
   .music-waves span,
   .clips-flying-shot,
-  .privacy-ring__pulse {
+  .privacy-ring__pulse,
+  .usage-wave-surface {
     animation: none;
+  }
+
+  .usage-tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    position: static;
+    margin-top: 4px;
   }
 
   .safari-mock,

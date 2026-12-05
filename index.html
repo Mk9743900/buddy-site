@@ -29,12 +29,12 @@
     <meta name="twitter:image" content="https://mk9743900.github.io/buddy-site/assets/og-cover.webp" />
 
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./css/tokens.css?v=3" />
-    <link rel="stylesheet" href="./css/base.css?v=3" />
-    <link rel="stylesheet" href="./css/layout.css?v=3" />
-    <link rel="stylesheet" href="./css/notch.css?v=3" />
-    <link rel="stylesheet" href="./css/now.css?v=3" />
-    <link rel="stylesheet" href="./css/animations.css?v=3" />
+    <link rel="stylesheet" href="./css/tokens.css?v=4" />
+    <link rel="stylesheet" href="./css/base.css?v=4" />
+    <link rel="stylesheet" href="./css/layout.css?v=4" />
+    <link rel="stylesheet" href="./css/notch.css?v=4" />
+    <link rel="stylesheet" href="./css/now.css?v=4" />
+    <link rel="stylesheet" href="./css/animations.css?v=4" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -95,6 +95,7 @@
     <nav class="mobile-drawer" data-mobile-drawer aria-label="Mobile navigation">
       <a href="#now">Now tab</a>
       <a href="#ai">On-device AI</a>
+      <a href="#usage-meters">AI limits</a>
       <a href="#popups">Notch pop-ups</a>
       <a href="#features">Features</a>
       <a href="#demo">Interactive Demo</a>
@@ -993,7 +994,140 @@
       </section>
 
       <!-- =========================================================
-           4. BIG HIGHLIGHT — Pop-ups that drop from the notch
+           4. AI LIMITS HIGHLIGHT — Draining Claude Asterisk + Antigravity Meter
+           ========================================================= -->
+      <section id="usage-meters" class="section" aria-labelledby="usage-heading">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <h2 id="usage-heading" class="section-title">
+              Know your AI limits without leaving your work.
+            </h2>
+            <p class="section-lead">
+              Part of Buddy’s all-in-one notch workspace—sitting naturally alongside on-device AI, voice, tasks, and Clips.
+            </p>
+          </div>
+
+          <div class="usage-stage" data-usage-stage data-reveal>
+            <div class="usage-mac-frame">
+              <div class="usage-menubar">
+                <span data-usage-front-app>Front app: Claude or Antigravity</span>
+                <span>Notch workspace</span>
+              </div>
+
+              <!-- Notch with Claude Draining Asterisk + Antigravity Meter -->
+              <div class="usage-notch-pill">
+                <!-- Claude Asterisk that drains like a glass of water -->
+                <div
+                  class="usage-meter-item"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Claude usage meter — hover or tap to view percentage"
+                  data-claude-meter-wrap
+                >
+                  <span class="usage-tooltip" data-claude-pct>Claude · 12% used</span>
+
+                  <svg class="claude-asterisk-svg" viewBox="0 0 48 48" aria-hidden="true">
+                    <defs>
+                      <clipPath id="claude-asterisk-clip">
+                        <g transform="translate(24 24)">
+                          <rect x="-3.4" y="-19" width="6.8" height="38" rx="3.4" />
+                          <rect x="-3.4" y="-19" width="6.8" height="38" rx="3.4" transform="rotate(60)" />
+                          <rect x="-3.4" y="-19" width="6.8" height="38" rx="3.4" transform="rotate(120)" />
+                        </g>
+                      </clipPath>
+                    </defs>
+
+                    <!-- Empty glass silhouette -->
+                    <g transform="translate(24 24)" fill="rgba(255, 122, 47, 0.16)">
+                      <rect x="-3.4" y="-19" width="6.8" height="38" rx="3.4" />
+                      <rect x="-3.4" y="-19" width="6.8" height="38" rx="3.4" transform="rotate(60)" />
+                      <rect x="-3.4" y="-19" width="6.8" height="38" rx="3.4" transform="rotate(120)" />
+                    </g>
+
+                    <!-- Draining liquid inside asterisk clip -->
+                    <g clip-path="url(#claude-asterisk-clip)">
+                      <g data-claude-liquid transform="translate(0, 7)">
+                        <path
+                          class="usage-wave-surface"
+                          d="M -6 2 Q 6 -1 18 2 T 42 2 T 56 2 L 56 54 L -6 54 Z"
+                          fill="#FF7A2F"
+                        />
+                      </g>
+                    </g>
+                  </svg>
+
+                  <div class="usage-meter-label">
+                    <span class="usage-meter-title">Claude</span>
+                    <span class="usage-meter-hint">Hover for %</span>
+                  </div>
+                </div>
+
+                <!-- Antigravity Meter Next to It -->
+                <div
+                  class="usage-meter-item"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Antigravity usage meter — hover or tap to view percentage"
+                  data-ag-meter-wrap
+                >
+                  <span class="usage-tooltip" data-ag-pct>Antigravity · 18% used</span>
+
+                  <div class="usage-meter-label" style="width: 100%;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;">
+                      <span class="usage-meter-title">Antigravity</span>
+                      <span class="usage-meter-hint">CLI</span>
+                    </div>
+                    <div class="ag-meter-bar" aria-hidden="true">
+                      <div class="ag-meter-fill" data-ag-fill></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="now-stage-controls">
+              <button type="button" class="sound-pill is-active" data-usage-app-btn="both" aria-pressed="true">
+                Both active
+              </button>
+              <button type="button" class="sound-pill" data-usage-app-btn="claude" aria-pressed="false">
+                Claude in front
+              </button>
+              <button type="button" class="sound-pill" data-usage-app-btn="antigravity" aria-pressed="false">
+                Antigravity in front
+              </button>
+              <button type="button" class="micro-btn" data-usage-replay>
+                Replay drain
+              </button>
+            </div>
+          </div>
+
+          <div class="usage-explain-grid" data-reveal>
+            <article class="usage-explain-card">
+              <h3 class="usage-explain-card__title">Shown when it’s the app in front</h3>
+              <p class="usage-explain-card__copy">
+                The meter appears in the notch when Claude or Antigravity is the app in front, and stays out of your way everywhere else.
+              </p>
+            </article>
+
+            <article class="usage-explain-card">
+              <h3 class="usage-explain-card__title">Optional Claude meter</h3>
+              <p class="usage-explain-card__copy">
+                The Claude usage meter is optional and off by default. Turn it on in Settings whenever you want it.
+              </p>
+            </article>
+
+            <article class="usage-explain-card">
+              <h3 class="usage-explain-card__title">Local Antigravity CLI</h3>
+              <p class="usage-explain-card__copy">
+                Antigravity usage comes straight from its own command-line tool running on your Mac.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           5. BIG HIGHLIGHT — Pop-ups that drop from the notch
            ========================================================= -->
       <section id="popups" class="section" aria-labelledby="popups-heading">
         <div class="container">
@@ -1956,6 +2090,7 @@
             <h3 class="footer-col__title">Product</h3>
             <a href="#now">Now tab</a>
             <a href="#ai">On-device AI</a>
+            <a href="#usage-meters">AI limits</a>
             <a href="#popups">Notch pop-ups</a>
             <a href="#features">Features</a>
             <a href="#demo">Interactive Demo</a>
@@ -1991,12 +2126,13 @@
     <script src="./vendor/lenis.min.js" defer></script>
     <script src="./vendor/gsap.min.js" defer></script>
     <script src="./vendor/ScrollTrigger.min.js" defer></script>
-    <script src="./js/main.js?v=3" defer></script>
-    <script src="./js/hero.js?v=3" defer></script>
-    <script src="./js/now-showcase.js?v=3" defer></script>
-    <script src="./js/ai-showcase.js?v=3" defer></script>
-    <script src="./js/popups.js?v=3" defer></script>
-    <script src="./js/story.js?v=3" defer></script>
-    <script src="./js/mini-demo.js?v=3" defer></script>
+    <script src="./js/main.js?v=4" defer></script>
+    <script src="./js/hero.js?v=4" defer></script>
+    <script src="./js/now-showcase.js?v=4" defer></script>
+    <script src="./js/ai-showcase.js?v=4" defer></script>
+    <script src="./js/usage-meters.js?v=4" defer></script>
+    <script src="./js/popups.js?v=4" defer></script>
+    <script src="./js/story.js?v=4" defer></script>
+    <script src="./js/mini-demo.js?v=4" defer></script>
   </body>
 </html>
