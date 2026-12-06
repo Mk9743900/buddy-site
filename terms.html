@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="./css/tokens.css" />
     <link rel="stylesheet" href="./css/base.css" />
     <link rel="stylesheet" href="./css/layout.css" />
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="326b91f8-3bcb-45d1-94f3-51851dfef66d"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -49,10 +50,10 @@
       </div>
       <div class="mac-menubar__right">
         <a class="mac-menubar__link" href="./index.html#privacy">Privacy</a>
-        <a class="mac-menubar__link" href="./install/">Install</a>
+        <a class="mac-menubar__link" href="./install/" data-umami-event="open-install">Install</a>
         <a class="mac-menubar__link" href="./changelog.html">Changelog</a>
         <a class="mac-menubar__link" href="./index.html#pricing">Pricing</a>
-        <a class="mac-menubar__download" href="https://forms.gle/joZ3NUowuPsrV9Zj7" target="_blank" rel="noopener noreferrer">Get notified</a>
+        <a class="mac-menubar__download" href="https://forms.gle/joZ3NUowuPsrV9Zj7" data-umami-event="get-notified" target="_blank" rel="noopener noreferrer">Get notified</a>
         <button class="mac-menubar__toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" data-menu-toggle>
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
             <path d="M2.5 5.5h13M2.5 12.5h13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
@@ -63,8 +64,8 @@
 
     <nav class="mobile-drawer" data-mobile-drawer aria-label="Mobile navigation">
       <a href="./index.html">Home</a>
-      <a href="./try/">Try it live</a>
-      <a href="./install/">Install guide</a>
+      <a href="./try/" data-umami-event="try-live">Try it live</a>
+      <a href="./install/" data-umami-event="open-install">Install guide</a>
       <a href="./changelog.html">Changelog</a>
       <a href="./credits.html">Credits</a>
       <a href="./terms.html">Terms</a>
@@ -130,8 +131,8 @@
           </div>
           <div class="footer-col">
             <h3 class="footer-col__title">Resources</h3>
-            <a href="./try/">Try it live</a>
-            <a href="./install/">Install guide</a>
+            <a href="./try/" data-umami-event="try-live">Try it live</a>
+            <a href="./install/" data-umami-event="open-install">Install guide</a>
             <a href="./changelog.html">Changelog</a>
             <a href="./credits.html">Open-source credits</a>
           </div>
@@ -144,7 +145,7 @@
         </div>
         <div class="footer-bottom">
           <span>Buddy is not affiliated with Apple, Anthropic or Google. Claude is a trademark of Anthropic.</span>
-          <span>No trackers · No cookies · Processed on your Mac</span>
+          <span>No cookies · No personal data · Processed on your Mac</span>
         </div>
       </div>
     </footer>
@@ -152,6 +153,6 @@
     <script src="./vendor/lenis.min.js" defer></script>
     <script src="./vendor/gsap.min.js" defer></script>
     <script src="./vendor/ScrollTrigger.min.js" defer></script>
-    <script src="./js/main.js" defer></script>
+    <script src="./js/main.js?v=6" defer></script>
   </body>
 </html>

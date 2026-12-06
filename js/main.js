@@ -188,6 +188,15 @@
       const expanded = trigger.getAttribute("aria-expanded") === "true";
       trigger.setAttribute("aria-expanded", String(!expanded));
       if (item) item.classList.toggle("is-open", !expanded);
+
+      // Update Umami attribute after click bubbles so only opening fires "faq-open"
+      window.setTimeout(() => {
+        if (trigger.getAttribute("aria-expanded") === "true") {
+          trigger.removeAttribute("data-umami-event");
+        } else {
+          trigger.setAttribute("data-umami-event", "faq-open");
+        }
+      }, 0);
     });
   });
 
