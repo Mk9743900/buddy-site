@@ -1,225 +1,183 @@
-/* Hero MacBook Notch Drop -> Dynamic Island -> Buddy Panel Choreography */
+/* Hero Cycling Dynamic Island Pop-ups (Reminder, Focus Ring, Music, Voice, File Shelf) */
 
 (() => {
   const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
-  const isMobile = () => window.matchMedia("(max-width: 720px)").matches;
 
-  const notch = document.querySelector("[data-hero-notch]");
-  const breathHalo = document.querySelector(".notch-breath-halo");
-  const islandPill = document.querySelector(".notch-island-pill");
-  const panelShell = document.querySelector(".notch-panel-shell");
-  const heroCopy = document.querySelector(".hero-copy");
-  const replayBtn = document.querySelector("[data-replay-hero]");
+  const screen = document.querySelector("[data-hero-screen]");
+  const card = document.querySelector("[data-hero-popup-card]");
+  const items = Array.from(document.querySelectorAll("[data-hero-popup]"));
+  const selectorBtns = Array.from(
+    document.querySelectorAll("[data-hero-popup-btn]")
+  );
 
-  if (!notch || !panelShell || !heroCopy) return;
+  if (!screen || !card || !items.length) return;
 
-  // Interactive Tabs in Hero Panel
-  const tabs = Array.from(document.querySelectorAll("[data-hero-tab]"));
-  const views = Array.from(document.querySelectorAll("[data-hero-view]"));
+  const order = ["reminder", "focus", "music", "voice", "file"];
+  let currentIdx = 0;
+  let cycleTimer = null;
+  let retractTimer = null;
+  let focusInterval = null;
+  let voiceReplyTimer = null;
+  let isInView = true;
 
-  const activateTab = (tabName) => {
-    tabs.forEach((t) => {
-      const selected = t.dataset.heroTab === tabName;
-      t.setAttribute("aria-selected", String(selected));
-      t.tabIndex = selected ? 0 : -1;
-    });
-    views.forEach((v) => {
-      v.classList.toggle("is-active", v.dataset.heroView === tabName);
-    });
-    if (notch.classList.contains("is-expanded") && isMobile()) {
-      notch.style.height = "auto";
-    }
-  };
+  // Timer countdown readout inside Focus pop-up
+  const focusTimerEl = card.querySelector("[data-hero-focus-clock]");
+  let focusSecs = 24 * 60 + 59;
 
-  tabs.forEach((tab, idx) => {
-    tab.addEventListener("click", () => activateTab(tab.dataset.heroTab));
-    tab.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-        e.preventDefault();
-        const dir = e.key === "ArrowRight" ? 1 : -1;
-        const next = tabs[(idx + dir + tabs.length) % tabs.length];
-        next.focus();
-        activateTab(next.dataset.heroTab);
-      }
-    });
-  });
+  // Voice listening -> reply transition
+  const voiceStatusEl = card.querySelector("[data-hero-voice-text]");
+  const voiceSubEl = card.querySelector("[data-hero-voice-sub]");
 
-  // Hero Reminder Done / Snooze micro-feedback
-  const reminderStatus = document.querySelector("[data-hero-reminder-text]");
-  document.querySelectorAll("[data-hero-reminder-action]").forEach((btn) => {
+  // Reminder interactive Done / Snooze
+  const reminderTitleEl = card.querySelector("[data-hero-reminder-title]");
+  card.querySelectorAll("[data-hero-reminder-btn]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      if (!reminderStatus) return;
-      const action = btn.dataset.heroReminderAction;
-      reminderStatus.textContent =
-        action === "done"
-          ? "Done — synced to Apple Reminders"
-          : "Snoozed for 15 min";
+      if (!reminderTitleEl) return;
+      reminderTitleEl.textContent =
+        btn.dataset.heroReminderBtn === "done"
+          ? "Done — synced to Reminders"
+          : "Snoozed 15 min";
       window.setTimeout(() => {
-        reminderStatus.textContent = "Call mom · 5:00 PM";
-      }, 2400);
+        reminderTitleEl.textContent = "Call the client · 3:00 PM";
+      }, 2200);
     });
   });
 
-  let heroTl = null;
+  const showPopup = (key, animate = true) => {
+    currentIdx = Math.max(0, order.indexOf(key));
 
-  const measurePanelHeight = () => {
-    const prevWidth = notch.style.width;
-    const prevHeight = notch.style.height;
-    const prevOpacity = panelShell.style.opacity;
+    items.forEach((el) => {
+      el.classList.toggle("is-active", el.dataset.heroPopup === key);
+    });
+    selectorBtns.forEach((btn) => {
+      const active = btn.dataset.heroPopupBtn === key;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
 
-    notch.style.width = isMobile() ? "100%" : "720px";
-    notch.style.height = "auto";
-    panelShell.style.opacity = "1";
-    const measured = Math.max(264, notch.scrollHeight);
+    // Reset Focus timer tick
+    window.clearInterval(focusInterval);
+    if (key === "focus") {
+      focusSecs = 24 * 60 + 59;
+      if (focusTimerEl) focusTimerEl.textContent = "Focus · 24:59";
+      if (!prefersReducedMotion) {
+        focusInterval = window.setInterval(() => {
+          focusSecs = Math.max(24 * 60 + 50, focusSecs - 1);
+          const m = Math.floor(focusSecs / 60);
+          const s = focusSecs % 60;
+          if (focusTimerEl) {
+            focusTimerEl.textContent = `Focus · ${String(m).padStart(
+              2,
+              "0"
+            )}:${String(s).padStart(2, "0")}`;
+          }
+        }, 1000);
+      }
+    }
 
-    notch.style.width = prevWidth;
-    notch.style.height = prevHeight;
-    panelShell.style.opacity = prevOpacity;
-    return measured;
-  };
+    // Reset Voice waveform -> reply transition
+    window.clearTimeout(voiceReplyTimer);
+    if (key === "voice") {
+      if (prefersReducedMotion) {
+        if (voiceStatusEl) voiceStatusEl.textContent = "It's 3:15 PM";
+        if (voiceSubEl) voiceSubEl.textContent = "Answered on-device";
+      } else {
+        if (voiceStatusEl) voiceStatusEl.textContent = "Listening…";
+        if (voiceSubEl) voiceSubEl.textContent = "Speak locally on your Mac";
+        voiceReplyTimer = window.setTimeout(() => {
+          if (voiceStatusEl) voiceStatusEl.textContent = "“It's 3:15 PM”";
+          if (voiceSubEl) voiceSubEl.textContent = "Buddy spoke out loud";
+        }, 1150);
+      }
+    }
 
-  const showFinalHeroState = () => {
-    notch.classList.add("is-expanded");
-    notch.style.width = isMobile() ? "100%" : "720px";
-    notch.style.height = "auto";
-    notch.style.borderRadius = "28px";
-    notch.style.transform = `translateY(${isMobile() ? 44 : 50}px)`;
-    notch.style.boxShadow = "var(--panel-shadow)";
-    if (islandPill) islandPill.style.opacity = "0";
-    if (breathHalo) breathHalo.style.opacity = "0";
-    panelShell.style.opacity = "1";
-    heroCopy.style.opacity = "1";
-    heroCopy.style.transform = "none";
-  };
-
-  const playHeroSequence = () => {
-    if (prefersReducedMotion || !window.gsap) {
-      showFinalHeroState();
+    if (prefersReducedMotion || !window.gsap || !animate) {
+      if (window.gsap) {
+        window.gsap.set(card, { opacity: 1, y: 0, scaleX: 1, scaleY: 1 });
+      } else {
+        card.style.opacity = "1";
+        card.style.transform = "none";
+      }
       return;
     }
 
-    if (heroTl) heroTl.kill();
-
-    activateTab("workspace");
-    notch.classList.remove("is-expanded");
-
-    const startW = isMobile() ? 126 : 174;
-    const startH = isMobile() ? 34 : 36;
-    const dropY = isMobile() ? 44 : 50;
-    const islandW = isMobile() ? 248 : 310;
-    const islandH = isMobile() ? 44 : 48;
-    const stageWidth =
-      notch.parentElement?.clientWidth || Math.min(720, window.innerWidth - 32);
-    const targetW = isMobile() ? stageWidth : Math.min(720, stageWidth);
-    const targetH = measurePanelHeight();
-
     const gsap = window.gsap;
-
-    gsap.set(notch, {
-      width: startW,
-      height: startH,
-      y: 0,
-      borderRadius: isMobile() ? "0px 0px 14px 14px" : "0px 0px 16px 16px",
-      boxShadow: "0 0 0 0 rgba(255,122,47,0)",
-    });
-    if (breathHalo) gsap.set(breathHalo, { opacity: 0, scale: 0.9 });
-    if (islandPill) gsap.set(islandPill, { opacity: 0, scale: 0.94 });
-    gsap.set(panelShell, { opacity: 0, y: 8 });
-    gsap.set(heroCopy, { opacity: 0, y: 22 });
-
-    heroTl = gsap.timeline({
-      defaults: { ease: "power3.out" },
-      onComplete: () => {
-        notch.classList.add("is-expanded");
-        notch.style.height = "auto";
-        if (isMobile()) {
-          notch.style.width = "100%";
-        }
-      },
-    });
-
-    // Phase 1: Black MacBook notch gently breathes at top-center
-    heroTl
-      .to(breathHalo, {
-        opacity: 0.95,
-        scale: 1.08,
-        duration: 0.42,
-        ease: "sine.inOut",
-      })
-      .to(breathHalo, {
-        opacity: 0.35,
-        scale: 0.95,
-        duration: 0.3,
-        ease: "sine.inOut",
-      })
-
-      // Phase 2: Drops down out of the menu bar notch like Dynamic Island
-      .to(
-        notch,
-        {
-          y: dropY,
-          width: islandW,
-          height: islandH,
-          borderRadius: 26,
-          boxShadow:
-            "0 20px 50px rgba(0, 0, 0, 0.85), 0 0 32px rgba(255, 122, 47, 0.24)",
-          duration: 0.48,
-          ease: "back.out(1.2)",
-        },
-        "-=0.04"
-      )
-      .to(
-        islandPill,
-        { opacity: 1, scale: 1, duration: 0.22, ease: "power2.out" },
-        "<+0.14"
-      )
-      .to(breathHalo, { opacity: 0, duration: 0.28 }, "<")
-
-      .to(islandPill, { opacity: 0, duration: 0.16 }, "+=0.26")
-
-      // Phase 3: Morphs cleanly into Buddy's 3-tab panel
-      .to(
-        notch,
-        {
-          width: targetW,
-          height: targetH,
-          borderRadius: 28,
-          boxShadow:
-            "0 30px 90px rgba(0, 0, 0, 0.9), 0 12px 44px rgba(255, 122, 47, 0.11)",
-          duration: 0.54,
-          ease: "power4.out",
-        },
-        "-=0.06"
-      )
-      .to(
-        panelShell,
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.34,
-          ease: "power2.out",
-        },
-        "-=0.28"
-      )
-
-      // Phase 4: Headline & CTA buttons fade up
-      .to(
-        heroCopy,
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.52,
-          ease: "power3.out",
-        },
-        "-=0.16"
-      );
+    gsap.killTweensOf(card);
+    gsap.fromTo(
+      card,
+      { opacity: 0, y: -32, scaleX: 0.45, scaleY: 0.25 },
+      {
+        opacity: 1,
+        y: 0,
+        scaleX: 1,
+        scaleY: 1,
+        duration: 0.52,
+        ease: "back.out(1.25)",
+      }
+    );
   };
 
-  playHeroSequence();
+  const cycleNext = () => {
+    if (prefersReducedMotion || !isInView) return;
+    const nextKey = order[(currentIdx + 1) % order.length];
 
-  if (replayBtn) {
-    replayBtn.addEventListener("click", playHeroSequence);
+    if (window.gsap) {
+      window.gsap.to(card, {
+        opacity: 0,
+        y: -28,
+        scaleX: 0.48,
+        scaleY: 0.25,
+        duration: 0.28,
+        ease: "power2.in",
+        onComplete: () => showPopup(nextKey, true),
+      });
+    } else {
+      showPopup(nextKey, false);
+    }
+  };
+
+  const stopCycle = () => {
+    window.clearInterval(cycleTimer);
+    window.clearTimeout(retractTimer);
+    cycleTimer = null;
+  };
+
+  const startCycle = () => {
+    if (prefersReducedMotion || cycleTimer) return;
+    cycleTimer = window.setInterval(cycleNext, 3400);
+  };
+
+  selectorBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      stopCycle();
+      showPopup(btn.dataset.heroPopupBtn, !prefersReducedMotion);
+      startCycle();
+    });
+  });
+
+  showPopup("reminder", !prefersReducedMotion);
+
+  if (!prefersReducedMotion) {
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            isInView = entry.isIntersecting;
+            if (isInView) {
+              startCycle();
+            } else {
+              stopCycle();
+              window.clearInterval(focusInterval);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      observer.observe(screen);
+    } else {
+      startCycle();
+    }
   }
 })();

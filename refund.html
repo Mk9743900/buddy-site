@@ -14,7 +14,9 @@
     <meta property="og:image" content="https://mk9743900.github.io/buddy-site/assets/og-cover.webp" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./assets/favicon.png?v=6" type="image/png" sizes="64x64" />
+    <link rel="icon" href="./assets/favicon-32.png?v=6" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="./assets/Buddy-icon-1024.png?v=6" />
     <link rel="stylesheet" href="./css/tokens.css" />
     <link rel="stylesheet" href="./css/base.css" />
     <link rel="stylesheet" href="./css/layout.css" />
@@ -31,7 +33,7 @@
     <header class="mac-menubar">
       <div class="mac-menubar__left">
         <a class="mac-menubar__brand" href="./index.html">
-          <span class="mac-menubar__dot" aria-hidden="true"></span>
+          <img class="mac-menubar__icon" src="./assets/Buddy-icon-1024.png" alt="" width="20" height="20" />
           <span>Buddy</span>
         </a>
         <nav class="mac-menubar__nav" aria-label="Primary left">
@@ -47,10 +49,10 @@
       </div>
       <div class="mac-menubar__right">
         <a class="mac-menubar__link" href="./index.html#privacy">Privacy</a>
-        <a class="mac-menubar__link" href="./install.html">Install</a>
+        <a class="mac-menubar__link" href="./install/">Install</a>
         <a class="mac-menubar__link" href="./changelog.html">Changelog</a>
         <a class="mac-menubar__link" href="./index.html#pricing">Pricing</a>
-        <a class="mac-menubar__download" href="https://mohdisrahar.gumroad.com/l/buddy-mac">Buy for $9</a>
+        <a class="mac-menubar__download" href="https://forms.gle/joZ3NUowuPsrV9Zj7" target="_blank" rel="noopener noreferrer">Get notified</a>
         <button class="mac-menubar__toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" data-menu-toggle>
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
             <path d="M2.5 5.5h13M2.5 12.5h13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
@@ -61,7 +63,8 @@
 
     <nav class="mobile-drawer" data-mobile-drawer aria-label="Mobile navigation">
       <a href="./index.html">Home</a>
-      <a href="./install.html">Install guide</a>
+      <a href="./try/">Try it live</a>
+      <a href="./install/">Install guide</a>
       <a href="./changelog.html">Changelog</a>
       <a href="./credits.html">Credits</a>
       <a href="./refund.html">Refund</a>
@@ -72,18 +75,14 @@
         <div class="subpage-hero">
           <a class="subpage-back" href="./index.html">← Back to Buddy</a>
           <h1 class="subpage-title">Refund Policy</h1>
-          <p class="subpage-lead">Last updated: [EFFECTIVE_DATE_PLACEHOLDER]</p>
+          <p class="subpage-lead">Last updated: 7 December 2026</p>
         </div>
 
         <div class="subpage-stack">
-          <div class="notice-banner" role="note">
-            <strong>Pre-launch template notice:</strong> This is a plain-language placeholder template. Replace all bracketed [PLACEHOLDERS] and have this policy reviewed before public launch.
-          </div>
-
           <section class="prose-section">
             <h2>1. Refund window</h2>
             <p>
-              If Buddy does not work as expected on your Apple silicon Mac, email us within [REFUND_WINDOW_DAYS_PLACEHOLDER] days of purchase for a full refund.
+              If Buddy does not work as expected on your Apple silicon Mac, email us within 14 days of purchase for a full refund.
             </p>
           </section>
 
@@ -102,7 +101,7 @@
         <div class="footer-grid">
           <div class="footer-brand">
             <a class="mac-menubar__brand" href="./index.html">
-              <span class="mac-menubar__dot" aria-hidden="true"></span>
+              <img class="mac-menubar__icon" src="./assets/Buddy-icon-1024.png" alt="" width="20" height="20" />
               <span>Buddy</span>
             </a>
             <p class="footer-brand__desc">Private local AI and productivity workspace that lives in your Mac’s notch.</p>
@@ -117,7 +116,8 @@
           </div>
           <div class="footer-col">
             <h3 class="footer-col__title">Resources</h3>
-            <a href="./install.html">Install guide</a>
+            <a href="./try/">Try it live</a>
+            <a href="./install/">Install guide</a>
             <a href="./changelog.html">Changelog</a>
             <a href="./credits.html">Open-source credits</a>
           </div>

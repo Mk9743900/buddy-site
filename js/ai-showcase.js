@@ -1,4 +1,4 @@
-/* Dedicated On-Device AI Section Animation (Waveform -> Opening Safari -> Playing music) */
+/* "Hold Fn to talk" + On-Device AI Actions (Fn Press -> Waveform -> Typed Reply -> Safari -> Music) */
 
 (() => {
   const prefersReducedMotion = window.matchMedia(
@@ -10,13 +10,48 @@
 
   const statePanels = Array.from(stage.querySelectorAll("[data-ai-notch-state]"));
   const stepButtons = Array.from(stage.querySelectorAll("[data-ai-step-btn]"));
+  const fnKey = stage.querySelector("[data-ai-fn-key]");
+  const replyTextEl = stage.querySelector("[data-ai-typed-reply]");
   const safariMock = stage.querySelector("[data-ai-safari-mock]");
   const musicMock = stage.querySelector("[data-ai-music-mock]");
 
+  const fullReply = "It’s 3:15 PM — opening Safari and playing music.";
   const steps = ["voice", "safari", "music"];
   let currentIdx = 0;
   let cycleTimer = null;
+  let typeTimer = null;
+  let pressTimer = null;
   let isVisible = false;
+
+  const stopTyping = () => {
+    window.clearInterval(typeTimer);
+    window.clearTimeout(pressTimer);
+  };
+
+  const typeReply = () => {
+    stopTyping();
+    if (!replyTextEl) return;
+
+    if (prefersReducedMotion) {
+      replyTextEl.textContent = fullReply;
+      return;
+    }
+
+    if (fnKey) fnKey.classList.add("is-pressed");
+    replyTextEl.textContent = "";
+    let i = 0;
+
+    pressTimer = window.setTimeout(() => {
+      if (fnKey) fnKey.classList.remove("is-pressed");
+      typeTimer = window.setInterval(() => {
+        i += 1;
+        replyTextEl.textContent = fullReply.slice(0, i);
+        if (i >= fullReply.length) {
+          window.clearInterval(typeTimer);
+        }
+      }, 26);
+    }, 450);
+  };
 
   const setAiStep = (stepName) => {
     currentIdx = Math.max(0, steps.indexOf(stepName));
@@ -30,6 +65,16 @@
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-pressed", String(active));
     });
+
+    if (stepName === "voice") {
+      typeReply();
+    } else {
+      stopTyping();
+      if (fnKey) fnKey.classList.remove("is-pressed");
+      if (replyTextEl && !replyTextEl.textContent) {
+        replyTextEl.textContent = fullReply;
+      }
+    }
 
     if (safariMock) {
       safariMock.classList.toggle(
@@ -48,6 +93,7 @@
       window.clearInterval(cycleTimer);
       cycleTimer = null;
     }
+    stopTyping();
   };
 
   const startCycle = () => {
@@ -56,7 +102,7 @@
       if (!isVisible) return;
       const nextStep = steps[(currentIdx + 1) % steps.length];
       setAiStep(nextStep);
-    }, 2400);
+    }, 3000);
   };
 
   stepButtons.forEach((btn) => {
@@ -67,9 +113,17 @@
     });
   });
 
+  if (fnKey) {
+    fnKey.addEventListener("click", () => {
+      stopCycle();
+      setAiStep("voice");
+      startCycle();
+    });
+  }
+
   if (prefersReducedMotion) {
-    // Show complete static state immediately for reduced motion
     setAiStep("music");
+    if (replyTextEl) replyTextEl.textContent = fullReply;
     if (safariMock) safariMock.classList.add("is-visible");
     if (musicMock) musicMock.classList.add("is-visible");
     return;
@@ -89,7 +143,7 @@
           }
         });
       },
-      { threshold: 0.25 }
+      { threshold: 0.15 }
     );
     observer.observe(stage);
   } else {

@@ -357,7 +357,7 @@
   color: var(--accent-text);
 }
 
-/* Always-Visible Corner Controls (Exit + Buy for $9) */
+/* Always-Visible Corner Controls (Exit + Launch Notify) */
 .try-corner-bar {
   position: fixed;
   bottom: 18px;

@@ -197,4 +197,26 @@
       window.ScrollTrigger.refresh();
     });
   }
+
+  // -------------------------------------------------------
+  // 7. Pause CSS Looping Animations When Off-Screen
+  // -------------------------------------------------------
+  const loopContainers = Array.from(document.querySelectorAll("[data-anim-loop]"));
+  if (loopContainers.length) {
+    if (prefersReducedMotion) {
+      loopContainers.forEach((el) => el.classList.remove("is-in-view"));
+    } else if ("IntersectionObserver" in window) {
+      const loopObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            entry.target.classList.toggle("is-in-view", entry.isIntersecting);
+          });
+        },
+        { threshold: 0.05 }
+      );
+      loopContainers.forEach((el) => loopObserver.observe(el));
+    } else {
+      loopContainers.forEach((el) => el.classList.add("is-in-view"));
+    }
+  }
 })();

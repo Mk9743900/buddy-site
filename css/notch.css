@@ -1,7 +1,7 @@
-/* Hero MacBook Notch Drop + Buddy Panel Mock + Mini-Demo Shared Styles */
+/* Hero MacBook Screen with Cycling Pop-Ups + Notch Face Blink + Orange Under-Glow */
 
 /* =========================================================
-   HERO (MacBook Top-of-Screen Framing, Pure Black + Soft Glow)
+   HERO (MacBook Top-of-Screen Framing, Pure Black + Orange Glow)
    ========================================================= */
 
 .hero {
@@ -12,173 +12,288 @@
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: 0 var(--gutter) clamp(3.5rem, 8vh, 5.5rem);
+  padding: 58px var(--gutter) clamp(3rem, 7vh, 4.75rem);
 }
 
 .hero-inner {
   width: 100%;
-  max-width: 900px;
+  max-width: 920px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(2.25rem, 5vh, 3.4rem);
+  gap: clamp(1.75rem, 4vh, 2.75rem);
 }
 
-/* Reserves exact space under the 36px top menu bar so headline never jumps or overlaps */
-.hero-notch-slot {
+/* Simulated MacBook Screen Frame for Hero Pop-ups */
+.hero-mac-screen {
+  position: relative;
   width: 100%;
-  min-height: 364px;
+  max-width: 780px;
+  min-height: 224px;
+  border-radius: 26px;
+  background: radial-gradient(
+    ellipse 70% 68% at 50% 10%,
+    rgba(255, 122, 47, 0.16) 0%,
+    #08080d 55%,
+    #030306 100%
+  );
+  box-shadow: var(--panel-shadow);
   display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  position: relative;
-  padding-top: 0;
-  padding-bottom: 56px;
-}
-
-/* Soft radial glow directly behind the dropping notch — pure black canvas */
-.hero-notch-glow {
-  position: absolute;
-  top: -20px;
-  left: 50%;
-  width: min(760px, 95vw);
-  height: 360px;
-  transform: translateX(-50%);
-  background: radial-gradient(
-    ellipse 62% 58% at 50% 24%,
-    rgba(255, 122, 47, 0.15) 0%,
-    rgba(255, 122, 47, 0.04) 48%,
-    rgba(0, 0, 0, 0) 78%
-  );
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Ambient breathing halo right around the top-center notch */
-.notch-breath-halo {
-  position: absolute;
-  top: 2px;
-  left: 50%;
-  width: 224px;
-  height: 52px;
-  transform: translateX(-50%) scale(0.92);
-  border-radius: 999px;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(255, 122, 47, 0.45) 0%,
-    rgba(255, 122, 47, 0) 72%
-  );
-  filter: blur(14px);
-  opacity: 0;
-  pointer-events: none;
-  z-index: 61;
-  will-change: transform, opacity;
-}
-
-/* Morphing Notch -> Dynamic Island -> Buddy Panel */
-.buddy-notch {
-  position: relative;
-  z-index: 63; /* Drops out of the top-center menu bar notch */
-  width: 174px;
-  height: 36px;
-  border-radius: 0 0 16px 16px;
-  background: #000000;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 1.35rem;
   overflow: hidden;
-  transform-origin: top center;
-  will-change: transform, width, height, border-radius, box-shadow;
 }
 
-/* Dynamic Island Drop State */
-.notch-island-pill {
-  position: absolute;
-  inset: 0;
+.hero-mac-bar {
+  width: 100%;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-inline: 20px;
-  opacity: 0;
-  pointer-events: none;
+  padding-inline: 1.15rem;
+  background: rgba(255, 255, 255, 0.035);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  position: relative;
 }
 
-.island-brand {
+/* Top-Center Black Notch with Subtle Orange Under-Glow & Blinking Face */
+.hero-mac-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 192px;
+  height: 36px;
+  border-radius: 0 0 18px 18px;
+  background: #000000;
   display: flex;
   align-items: center;
-  gap: 0.55rem;
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--text-soft);
+  justify-content: space-between;
+  padding-inline: 16px;
+  z-index: 4;
 }
 
-.island-pulse-dot {
+.notch-under-glow {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  width: 240px;
+  height: 36px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 122, 47, 0.36) 0%,
+    rgba(255, 122, 47, 0) 72%
+  );
+  filter: blur(12px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Cute Blinking Notch Face Icon */
+.notch-face {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.notch-face__eye {
+  width: 5px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  transform-origin: center;
+}
+
+[data-anim-loop].is-in-view .notch-face__eye {
+  animation: notchBlink 4.8s ease-in-out infinite;
+}
+
+@keyframes notchBlink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.12);
+  }
+}
+
+.notch-cam-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 12px var(--accent);
+  background: radial-gradient(circle at 38% 35%, #3c342e 0%, #151210 65%, #060504 100%);
 }
 
-.island-waveform {
+/* Cycling Dynamic Island Pop-Up Container */
+.hero-popup-slot {
+  width: 100%;
+  min-height: 132px;
   display: flex;
   align-items: center;
-  gap: 3px;
-  height: 20px;
+  justify-content: center;
+  padding: 16px 16px 6px;
+  position: relative;
+  z-index: 3;
 }
 
-.island-waveform span {
-  width: 3px;
-  height: 6px;
-  border-radius: 3px;
-  background: var(--accent);
-  animation: waveBar 0.9s ease-in-out infinite alternate;
+.hero-popup-card {
+  width: min(460px, 100%);
+  background: #0d0d14;
+  border-radius: 26px;
+  padding: 15px 18px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.9),
+    0 8px 30px rgba(255, 122, 47, 0.16);
+  transform-origin: top center;
+  will-change: transform, opacity;
 }
 
-.island-waveform span:nth-child(2) {
-  animation-delay: 0.15s;
-}
-.island-waveform span:nth-child(3) {
-  animation-delay: 0.3s;
-}
-.island-waveform span:nth-child(4) {
-  animation-delay: 0.45s;
-}
-.island-waveform span:nth-child(5) {
-  animation-delay: 0.2s;
+.hero-popup-item {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 
-@keyframes waveBar {
+.hero-popup-item.is-active {
+  display: flex;
+}
+
+.hero-popup-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.hero-popup-title {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.hero-popup-sub {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+/* Mini File Flying Icon inside Hero File Shelf Pop-up */
+.file-fly-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+[data-anim-loop].is-in-view .hero-popup-item.is-active .file-fly-badge {
+  animation: fileFlyIn 1.4s var(--ease-apple) infinite alternate;
+}
+
+@keyframes fileFlyIn {
   0% {
-    height: 4px;
-    opacity: 0.55;
+    transform: translateY(10px) scale(0.92);
+    opacity: 0.7;
   }
   100% {
-    height: 18px;
+    transform: translateY(-2px) scale(1);
     opacity: 1;
   }
 }
 
+.hero-popup-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  padding-inline: 1rem;
+}
+
 /* =========================================================
-   BUDDY PANEL MOCK (Softer text, zero borders, fewer pills, larger type)
+   HERO HEADLINE, LAUNCH PILL, ICON & REQUIREMENTS
    ========================================================= */
 
-.notch-panel-shell {
-  opacity: 0;
-  padding: 18px 20px 20px;
+.hero-copy {
+  text-align: center;
+  max-width: 680px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  height: 100%;
-  background: linear-gradient(
-    180deg,
-    #111118 0%,
-    #0a0a0f 100%
-  );
-  pointer-events: none;
+  align-items: center;
+  gap: 1rem;
 }
 
-.buddy-notch.is-expanded .notch-panel-shell {
-  pointer-events: auto;
+.hero-brand-pill-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
+.hero-app-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 10px 28px rgba(255, 122, 47, 0.22);
+}
+
+.launch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.36rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.hero-title {
+  font-size: clamp(2.2rem, 5.6vw, 4.15rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  color: var(--text-primary);
+}
+
+.hero-subtitle {
+  font-size: clamp(0.98rem, 1.8vw, 1.18rem);
+  line-height: 1.55;
+  color: var(--text-secondary);
+  max-width: 580px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.hero-price-note {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-soft);
+}
+
+.hero-req-note {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  max-width: 620px;
+}
+
+/* Shared Panel Mock Styles (Used across Hero/Story/Mini-Demo) */
 .panel-topbar {
   display: flex;
   align-items: center;
@@ -237,7 +352,6 @@
   background: var(--accent);
 }
 
-/* Tab Views */
 .panel-view {
   display: none;
   gap: 12px;
@@ -269,18 +383,6 @@
 
 .panel-view--clips {
   grid-template-columns: 1.15fr 1fr 1fr;
-}
-
-/* Borderless soft surface cards inside the panel */
-.mini-card {
-  background: rgba(255, 255, 255, 0.032);
-  border-radius: 18px;
-  padding: 15px 16px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 10px;
-  min-height: 168px;
 }
 
 .mini-card__head {
@@ -350,15 +452,6 @@
   flex-shrink: 0;
 }
 
-.routine-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  font-size: 0.82rem;
-  color: var(--text-muted);
-}
-
-/* Reminder / Focus Strip */
 .reminder-box {
   padding: 10px 12px;
   border-radius: 13px;
@@ -412,7 +505,6 @@
   color: var(--text-muted);
 }
 
-/* Week Tab Cards */
 .week-col {
   background: rgba(255, 255, 255, 0.032);
   border-radius: 16px;
@@ -446,93 +538,6 @@
   background: var(--card-tint-amber);
 }
 
-/* Clips Tab Cards */
-.clip-preview {
-  height: 88px;
-  border-radius: 12px;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 122, 47, 0.16) 0%,
-    rgba(255, 255, 255, 0.035) 100%
-  );
-  display: flex;
-  align-items: flex-end;
-  padding: 10px;
-  font-size: 0.82rem;
-  color: var(--text-soft);
-}
-
-.clip-shelf-drop {
-  height: 100%;
-  border-radius: 14px;
-  background: rgba(255, 122, 47, 0.08);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 12px;
-  gap: 5px;
-  font-size: 0.86rem;
-  color: var(--text-secondary);
-}
-
-.clip-shelf-drop strong {
-  color: var(--text-soft);
-  font-weight: 600;
-}
-
-/* =========================================================
-   HERO COPY & ACTIONS
-   ========================================================= */
-
-.hero-copy {
-  text-align: center;
-  max-width: 660px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.15rem;
-  opacity: 0;
-  transform: translateY(20px);
-  will-change: transform, opacity;
-}
-
-.hero-title {
-  font-size: clamp(2.15rem, 5.6vw, 4.15rem);
-  font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.035em;
-  color: var(--text-primary);
-}
-
-.hero-subtitle {
-  font-size: clamp(0.98rem, 1.8vw, 1.2rem);
-  line-height: 1.55;
-  color: var(--text-secondary);
-  max-width: 560px;
-}
-
-.hero-actions {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.85rem;
-  margin-top: 0.25rem;
-}
-
-.hero-meta-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.65rem 1.25rem;
-  font-size: 0.86rem;
-  color: var(--text-muted);
-  margin-top: 0.15rem;
-}
-
 .replay-btn {
   display: inline-flex;
   align-items: center;
@@ -554,27 +559,18 @@
 
 @media (max-width: 720px) {
   .hero {
-    padding: 0 var(--gutter) 2.5rem;
+    padding: 50px var(--gutter) 2.5rem;
   }
 
-  .hero-inner {
-    gap: 1.5rem;
+  .hero-mac-notch {
+    width: 146px;
   }
 
-  .hero-notch-slot {
-    min-height: 0;
-    padding-bottom: 48px;
-  }
-
-  .buddy-notch {
-    width: 126px;
-    height: 34px;
-    border-radius: 0 0 14px 14px;
-  }
-
-  .notch-panel-shell {
-    padding: 14px;
-    gap: 10px;
+  .hero-mac-bar > span {
+    max-width: calc(50% - 90px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .panel-view--workspace,
@@ -588,13 +584,6 @@
     gap: 8px;
   }
 
-  .mini-card,
-  .week-col {
-    min-height: 0;
-    padding: 12px 13px;
-    gap: 7px;
-  }
-
   .panel-meta {
     display: none;
   }
@@ -605,38 +594,19 @@
   }
 
   .hero-actions .btn {
-    flex: 1 1 140px;
+    flex: 1 1 160px;
     padding: 0.82rem 1rem;
     font-size: 0.92rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .island-waveform span {
+  .notch-face__eye,
+  .file-fly-badge {
     animation: none;
-    height: 10px;
   }
 
-  .hero-copy {
-    opacity: 1;
-    transform: none;
-  }
-
-  .buddy-notch {
-    width: min(720px, 100%);
-    height: auto;
-    border-radius: var(--radius-panel);
-    transform: translateY(48px);
-    box-shadow: var(--panel-shadow);
-  }
-
-  .notch-island-pill,
-  .notch-breath-halo {
-    display: none;
-  }
-
-  .notch-panel-shell {
-    opacity: 1;
-    pointer-events: auto;
+  .hero-popup-card {
+    transition: none;
   }
 }

@@ -388,7 +388,37 @@
       .add(() => {
         gsap.set(cards, { opacity: 1 });
         runEditModeSwap();
-      }, "+=0.45");
+      }, "+=0.45")
+
+      // Step 5: Demonstrate closing back into notch briefly, then reopen ready for interaction
+      .to(
+        panel,
+        {
+          opacity: 0,
+          y: -18,
+          scaleX: 0.42,
+          scaleY: 0.18,
+          duration: 0.35,
+          ease: "power2.in",
+        },
+        "+=2.6"
+      )
+      .to(
+        panel,
+        {
+          opacity: 1,
+          y: 0,
+          scaleX: 1,
+          scaleY: 1,
+          duration: 0.5,
+          ease: "back.out(1.12)",
+          onComplete: () => {
+            panel.classList.add("is-interactive");
+            gsap.set(cards, { opacity: 1, clearProps: "opacity,transform" });
+          },
+        },
+        "+=0.35"
+      );
   };
 
   if (prefersReducedMotion) {

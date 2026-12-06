@@ -1199,6 +1199,268 @@
   color: var(--text-secondary);
 }
 
+/* Pause CSS loops automatically when offscreen */
+[data-anim-loop]:not(.is-in-view) .voice-bars span,
+[data-anim-loop]:not(.is-in-view) .music-waves span,
+[data-anim-loop]:not(.is-in-view) .clips-flying-shot,
+[data-anim-loop]:not(.is-in-view) .privacy-ring__pulse,
+[data-anim-loop]:not(.is-in-view) .usage-wave-surface,
+[data-anim-loop]:not(.is-in-view) .loop-anim-el {
+  animation-play-state: paused;
+}
+
+/* Keyboard Fn Press + Typing Reply inside #ai */
+.ai-fn-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.ai-fn-key {
+  min-width: 58px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 11px;
+  background: #171722;
+  box-shadow: 0 6px 0 #09090d, inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.ai-fn-key.is-pressed {
+  transform: translateY(4px);
+  background: rgba(255, 122, 47, 0.22);
+  color: var(--accent-text);
+  box-shadow: 0 2px 0 #09090d, 0 0 24px rgba(255, 122, 47, 0.28);
+}
+
+.ai-typed-bubble {
+  flex: 1;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(255, 122, 47, 0.12);
+  color: #ffd0b0;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+}
+
+/* 6-Card Feature Loop Grid (Clips, Sync, Week, Notepad, Mirror, Every monitor) */
+.loop-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: clamp(2rem, 4.5vh, 3rem);
+}
+
+.loop-card {
+  min-width: 0;
+  background: var(--bg-elevated-1);
+  border-radius: var(--radius-card);
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.loop-card__stage {
+  height: 92px;
+  border-radius: 14px;
+  background: #07070b;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.loop-card__title {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.loop-card__copy {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+/* Individual 60fps Looping Micro-Animations */
+.loop-clips-track {
+  display: flex;
+  gap: 8px;
+  animation: loopClipsSlide 4s ease-in-out infinite alternate;
+}
+
+.loop-mini-chip {
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: rgba(255, 122, 47, 0.14);
+  color: var(--accent-text);
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+
+@keyframes loopClipsSlide {
+  0% {
+    transform: translateX(-12px);
+  }
+  100% {
+    transform: translateX(12px);
+  }
+}
+
+.loop-sync-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.loop-sync-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: loopSyncMove 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes loopSyncMove {
+  0% {
+    transform: translateX(-18px);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateX(18px);
+    opacity: 1;
+  }
+}
+
+.loop-week-lanes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  width: 100%;
+}
+
+.loop-week-lane {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  padding: 6px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.loop-week-pill {
+  margin-top: 4px;
+  height: 18px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  animation: loopWeekGlide 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes loopWeekGlide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(108%);
+  }
+}
+
+.loop-notepad-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 14px;
+  background: var(--accent);
+  margin-left: 3px;
+  vertical-align: middle;
+  animation: cursorBlink 1s steps(2, start) infinite;
+}
+
+@keyframes cursorBlink {
+  to {
+    opacity: 0;
+  }
+}
+
+.loop-mirror-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  animation: mirrorPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes mirrorPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+.loop-monitors-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.loop-monitor-box {
+  width: 78px;
+  height: 46px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  position: relative;
+  overflow: hidden;
+}
+
+.loop-monitor-box--sm {
+  width: 56px;
+  height: 36px;
+}
+
+.loop-monitor-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 6px;
+  border-radius: 0 0 4px 4px;
+  background: var(--accent);
+  animation: monitorHop 3s ease-in-out infinite alternate;
+}
+
+@keyframes monitorHop {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.35;
+  }
+}
+
 /* =========================================================
    RESPONSIVE STORY, DEMO & PRIVACY
    ========================================================= */
@@ -1206,8 +1468,9 @@
 @media (max-width: 860px) {
   .ai-layout,
   .coming-soon-grid,
-  .usage-explain-grid {
-    grid-template-columns: 1fr;
+  .usage-explain-grid,
+  .loop-cards-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .story-shell {
@@ -1264,7 +1527,8 @@
   .music-waves span,
   .clips-flying-shot,
   .privacy-ring__pulse,
-  .usage-wave-surface {
+  .usage-wave-surface,
+  .loop-anim-el {
     animation: none;
   }
 
