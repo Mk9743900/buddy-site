@@ -22,7 +22,7 @@
     <link rel="apple-touch-icon" href="../assets/Buddy-icon-1024.png?v=6" />
     <link rel="stylesheet" href="../css/tokens.css?v=5" />
     <link rel="stylesheet" href="../css/base.css?v=5" />
-    <link rel="stylesheet" href="../css/layout.css?v=5" />
+    <link rel="stylesheet" href="../css/layout.css?v=7" />
     <script defer src="https://cloud.umami.is/script.js" data-website-id="326b91f8-3bcb-45d1-94f3-51851dfef66d"></script>
   </head>
   <body>
@@ -60,6 +60,10 @@
       </div>
 
       <div class="mac-menubar__right">
+        <div class="mac-menubar__countdown" data-countdown-nav aria-label="Launch countdown">
+          <span data-countdown-nav-text>--d --h --m --s</span>
+          <span class="mac-menubar__countdown-live" data-countdown-live hidden>Buddy is live 🚀</span>
+        </div>
         <a class="mac-menubar__link" href="../index.html#privacy">Privacy</a>
         <a class="mac-menubar__link" href="./" aria-current="page">Install</a>
         <a class="mac-menubar__link" href="../changelog.html">Changelog</a>
@@ -257,5 +261,6 @@
     <script src="../vendor/gsap.min.js" defer></script>
     <script src="../vendor/ScrollTrigger.min.js" defer></script>
     <script src="../js/main.js?v=6" defer></script>
+    <script src="../js/countdown.js?v=1" defer></script>
   </body>
 </html>

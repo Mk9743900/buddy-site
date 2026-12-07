@@ -157,6 +157,58 @@
   white-space: nowrap;
 }
 
+.mac-menubar__countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: #060609;
+  box-shadow: 0 6px 18px rgba(255, 122, 47, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mac-menubar__countdown-live {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.56rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.mac-menubar__countdown [hidden] {
+  display: none;
+}
+
+@media (max-width: 1220px) {
+  .mac-menubar__nav,
+  .mac-menubar__right {
+    gap: 0.55rem;
+  }
+
+  .mac-menubar__notch {
+    width: 132px;
+  }
+
+  .mac-menubar__link {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .mac-menubar__countdown {
+    display: none;
+  }
+}
+
 .mac-menubar__download {
   font-size: 0.78rem;
   font-weight: 600;
