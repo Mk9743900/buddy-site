@@ -1178,6 +1178,82 @@
   margin-top: clamp(1.75rem, 4vh, 2.5rem);
 }
 
+/* Large Feature Highlight Card at Top of #features */
+.surprise-feature-card {
+  background: var(--bg-elevated-1);
+  border-radius: var(--radius-panel);
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  margin-bottom: clamp(2rem, 5vh, 3rem);
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(1.5rem, 3.5vw, 2.75rem);
+  align-items: center;
+  box-shadow: var(--card-shadow);
+}
+
+.surprise-feature-card__label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent-text);
+  margin-bottom: 0.65rem;
+}
+
+.surprise-feature-card__title {
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.surprise-feature-card__body {
+  font-size: 1rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+.surprise-feature-card__stage {
+  background: radial-gradient(
+    ellipse 75% 70% at 50% 18%,
+    rgba(255, 122, 47, 0.16) 0%,
+    #07070b 62%,
+    #030306 100%
+  );
+  border-radius: 24px;
+  padding: 0 1.25rem 1.75rem;
+  min-height: 184px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.35rem;
+  box-shadow: var(--panel-shadow);
+}
+
+.surprise-mac-menubar {
+  width: 100%;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.surprise-notch-pill {
+  width: min(390px, 100%);
+  background: #000000;
+  border-radius: 22px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.9),
+    0 8px 30px rgba(255, 122, 47, 0.18);
+}
+
 .usage-explain-card {
   background: var(--bg-elevated-1);
   border-radius: var(--radius-card);
@@ -1469,7 +1545,8 @@
   .ai-layout,
   .coming-soon-grid,
   .usage-explain-grid,
-  .loop-cards-grid {
+  .loop-cards-grid,
+  .surprise-feature-card {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1504,7 +1581,8 @@
 }
 
 @media (max-width: 560px) {
-  .usage-notch-pill {
+  .usage-notch-pill,
+  .surprise-notch-pill {
     flex-direction: column;
     align-items: stretch;
     gap: 0.75rem;

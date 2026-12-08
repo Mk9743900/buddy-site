@@ -6,19 +6,28 @@
   ).matches;
 
   const stage = document.querySelector("[data-usage-stage]");
-  if (!stage) return;
+  // Also support page when only surprise card or usage stage exists
 
-  const liquidGroup = stage.querySelector("[data-claude-liquid]");
-  const claudePctEl = stage.querySelector("[data-claude-pct]");
-  const agFill = stage.querySelector("[data-ag-fill]");
-  const agPctEl = stage.querySelector("[data-ag-pct]");
-  const frontAppLabel = stage.querySelector("[data-usage-front-app]");
-  const replayBtn = stage.querySelector("[data-usage-replay]");
-  const appSwitchBtns = Array.from(stage.querySelectorAll("[data-usage-app-btn]"));
-  const claudeWrap = stage.querySelector("[data-claude-meter-wrap]");
-  const agWrap = stage.querySelector("[data-ag-meter-wrap]");
+  const liquidGroup = stage ? stage.querySelector("[data-claude-liquid]") : null;
+  const claudePctEl = stage ? stage.querySelector("[data-claude-pct]") : null;
+  const agFill = stage ? stage.querySelector("[data-ag-fill]") : null;
+  const agPctEl = stage ? stage.querySelector("[data-ag-pct]") : null;
+  const frontAppLabel = stage ? stage.querySelector("[data-usage-front-app]") : null;
+  const replayBtn = stage ? stage.querySelector("[data-usage-replay]") : null;
+  const appSwitchBtns = stage ? Array.from(stage.querySelectorAll("[data-usage-app-btn]")) : [];
+  const claudeWrap = stage ? stage.querySelector("[data-claude-meter-wrap]") : null;
+  const agWrap = stage ? stage.querySelector("[data-ag-meter-wrap]") : null;
 
-  if (!liquidGroup || !agFill) return;
+  // Surprise Feature Card elements inside #features
+  const surpriseCard = document.querySelector("[data-surprise-card]");
+  const surpriseLiquid = surpriseCard ? surpriseCard.querySelector("[data-surprise-liquid]") : null;
+  const surprisePctEl = surpriseCard ? surpriseCard.querySelector("[data-surprise-pct]") : null;
+  const surpriseAgFill = surpriseCard ? surpriseCard.querySelector("[data-surprise-ag-fill]") : null;
+  const surpriseAgPctEl = surpriseCard ? surpriseCard.querySelector("[data-surprise-ag-pct]") : null;
+  const surpriseWrap = surpriseCard ? surpriseCard.querySelector("[data-surprise-meter-wrap]") : null;
+  const surpriseAgWrap = surpriseCard ? surpriseCard.querySelector("[data-surprise-ag-wrap]") : null;
+
+  if (!liquidGroup && !surpriseLiquid) return;
 
   let drainTl = null;
   let hasPlayed = false;
@@ -30,13 +39,30 @@
     const aPct = Math.max(0, Math.min(100, Math.round(agUsed)));
     const yOffset = 2 + (cPct / 100) * 41;
 
-    liquidGroup.setAttribute("transform", `translate(0, ${yOffset.toFixed(2)})`);
+    if (liquidGroup) {
+      liquidGroup.setAttribute("transform", `translate(0, ${yOffset.toFixed(2)})`);
+    }
     if (claudePctEl) {
       claudePctEl.textContent = `Claude · ${cPct}% used`;
     }
-    agFill.style.width = `${aPct}%`;
+    if (agFill) {
+      agFill.style.width = `${aPct}%`;
+    }
     if (agPctEl) {
       agPctEl.textContent = `Antigravity · ${aPct}% used`;
+    }
+
+    if (surpriseLiquid) {
+      surpriseLiquid.setAttribute("transform", `translate(0, ${yOffset.toFixed(2)})`);
+    }
+    if (surprisePctEl) {
+      surprisePctEl.textContent = `${Math.max(0, 100 - cPct)}% remaining`;
+    }
+    if (surpriseAgFill) {
+      surpriseAgFill.style.width = `${Math.max(0, 100 - aPct)}%`;
+    }
+    if (surpriseAgPctEl) {
+      surpriseAgPctEl.textContent = `${Math.max(0, 100 - aPct)}% remaining`;
     }
   };
 
@@ -96,7 +122,7 @@
   });
 
   // Tap/click support on touch devices to show/pin percentage tooltip
-  [claudeWrap, agWrap].forEach((wrap) => {
+  [claudeWrap, agWrap, surpriseWrap, surpriseAgWrap].forEach((wrap) => {
     if (!wrap) return;
     wrap.addEventListener("click", () => {
       wrap.classList.toggle("is-tooltip-pinned");
@@ -117,22 +143,22 @@
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            if (!hasPlayed) {
-              hasPlayed = true;
-              playDrainSequence();
-            } else if (drainTl) {
-              drainTl.play();
-            }
+        const anyVisible = entries.some((entry) => entry.isIntersecting);
+        if (anyVisible) {
+          if (!hasPlayed) {
+            hasPlayed = true;
+            playDrainSequence();
           } else if (drainTl) {
-            drainTl.pause();
+            drainTl.play();
           }
-        });
+        } else if (drainTl) {
+          drainTl.pause();
+        }
       },
-      { threshold: 0.2 }
+      { threshold: 0.15 }
     );
-    observer.observe(stage);
+    if (stage) observer.observe(stage);
+    if (surpriseCard) observer.observe(surpriseCard);
   } else {
     playDrainSequence();
   }

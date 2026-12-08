@@ -1,9 +1,36 @@
+// LAUNCH SWITCH: true = Buddy is live
+const BUDDY_LAUNCHED = true;
+
 /* Global Navigation, Lenis Smooth Scroll, Cursor Light, Magnetic Buttons, Reveals & FAQ */
 
 (() => {
   const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
+
+  // -------------------------------------------------------
+  // 0. Launch Switch CTA Updater (Get Buddy — $9 vs Notify me)
+  // -------------------------------------------------------
+  const GUMROAD_URL = "https://mohdisrahar.gumroad.com/l/buddy-mac";
+  const NOTIFY_URL = "https://forms.gle/joZ3NUowuPsrV9Zj7";
+  const ctaSelector = [
+    "[data-launch-cta]",
+    "a.mac-menubar__download",
+    "a.try-corner-buy",
+    `a[href="${GUMROAD_URL}"]`,
+    `a[href="${NOTIFY_URL}"]`,
+  ].join(", ");
+
+  document.querySelectorAll(ctaSelector).forEach((btn) => {
+    btn.textContent = BUDDY_LAUNCHED ? "Get Buddy — $9" : "Notify me";
+    btn.setAttribute("href", BUDDY_LAUNCHED ? GUMROAD_URL : NOTIFY_URL);
+    btn.setAttribute("target", "_blank");
+    btn.setAttribute("rel", "noopener noreferrer");
+    btn.setAttribute(
+      "data-umami-event",
+      BUDDY_LAUNCHED ? "buy-click" : "get-notified"
+    );
+  });
 
   // -------------------------------------------------------
   // 1. Mobile Menu Drawer

@@ -47,10 +47,10 @@
   left: 0;
   right: 0;
   z-index: 60;
-  height: 36px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  height: 48px;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 1rem;
   padding-inline: clamp(0.9rem, 2.5vw, 1.75rem);
   background: rgba(255, 255, 255, 0.045);
@@ -112,21 +112,7 @@
   color: var(--text-primary);
 }
 
-/* Fixed top-center MacBook Notch Silhouette inside the menu bar */
-.mac-menubar__notch {
-  width: 164px;
-  height: 36px;
-  border-radius: 0 0 16px 16px;
-  background: #000000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  position: relative;
-  z-index: 62;
-  flex-shrink: 0;
-}
-
+/* Subtle camera & status dots (reused inside #popups stage) */
 .mac-menubar__camera {
   width: 9px;
   height: 9px;
@@ -155,58 +141,6 @@
   font-size: 0.78rem;
   color: var(--text-secondary);
   white-space: nowrap;
-}
-
-.mac-menubar__countdown {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.38rem;
-  padding: 0.18rem 0.6rem;
-  border-radius: var(--radius-pill);
-  background: #060609;
-  box-shadow: 0 6px 18px rgba(255, 122, 47, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  font-size: 0.73rem;
-  font-weight: 600;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.mac-menubar__countdown-live {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.16rem 0.56rem;
-  border-radius: var(--radius-pill);
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-weight: 700;
-}
-
-.mac-menubar__countdown [hidden] {
-  display: none;
-}
-
-@media (max-width: 1220px) {
-  .mac-menubar__nav,
-  .mac-menubar__right {
-    gap: 0.55rem;
-  }
-
-  .mac-menubar__notch {
-    width: 132px;
-  }
-
-  .mac-menubar__link {
-    font-size: 0.75rem;
-  }
-}
-
-@media (max-width: 900px) {
-  .mac-menubar__countdown {
-    display: none;
-  }
 }
 
 .mac-menubar__download {
@@ -245,14 +179,8 @@
     display: none;
   }
 
-  .mac-menubar__notch {
-    width: 126px;
-    height: 34px;
-    border-radius: 0 0 14px 14px;
-  }
-
   .mac-menubar {
-    height: 34px;
+    height: 44px;
     gap: 0.5rem;
   }
 
@@ -263,7 +191,7 @@
   .mobile-drawer.is-open {
     display: flex;
     position: fixed;
-    top: 42px;
+    top: 52px;
     left: var(--gutter);
     right: var(--gutter);
     z-index: 65;
@@ -292,10 +220,6 @@
   .mac-menubar {
     gap: 0.35rem;
     padding-inline: 0.75rem;
-  }
-
-  .mac-menubar__notch {
-    width: 96px;
   }
 
   .mac-menubar__right {
