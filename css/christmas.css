@@ -1,0 +1,548 @@
+/* =====================================================================
+   Buddy · Christmas mode (matches the Christmas theme in the app's notch)
+   Everything here only applies when <html> has the "xmas" class.
+   js/christmas.js adds that class until 26 Dec 2026 (Asia/Kolkata).
+   ===================================================================== */
+
+:root {
+  --xmas-snow: #f2f5fa;
+  --xmas-snow-shade: #d6deea;
+  --xmas-red: #e0453a;
+  --xmas-banner-h: 38px;
+}
+
+/* ---------- Top offer banner ---------- */
+.xmas-banner {
+  display: none;
+}
+html.xmas .xmas-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 61;
+  height: var(--xmas-banner-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding-inline: 0.75rem;
+  background: linear-gradient(90deg, #1a0d08, #2a130b 50%, #1a0d08);
+  color: var(--text-soft);
+  font-size: 0.82rem;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.xmas-banner b {
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+}
+.xmas-banner__copy {
+  border: 0;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 0.2rem 0.75rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 650;
+  font-size: 0.78rem;
+}
+.xmas-banner__short {
+  display: none;
+}
+html.xmas .mac-menubar {
+  top: var(--xmas-banner-h);
+}
+html.xmas .mobile-drawer {
+  margin-top: var(--xmas-banner-h);
+}
+html.xmas body {
+  padding-top: var(--xmas-banner-h);
+}
+html.xmas.xmas-try body {
+  padding-top: 0;
+}
+html.xmas.xmas-try .mac-menubar {
+  top: 0;
+}
+
+@media (max-width: 640px) {
+  .xmas-banner__long {
+    display: none;
+  }
+  .xmas-banner__short {
+    display: inline;
+  }
+  html.xmas .xmas-banner {
+    font-size: 0.76rem;
+    gap: 0.5rem;
+  }
+}
+
+/* ---------- Prices ---------- */
+.xmas-old {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  font-weight: 500;
+  margin-right: 0.15em;
+}
+.btn--primary .xmas-old {
+  color: rgba(9, 6, 4, 0.55);
+}
+.xmas-new {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+.pricing-amount .xmas-old {
+  font-size: 0.55em;
+  vertical-align: 0.35em;
+}
+.pricing-amount .xmas-new {
+  color: var(--accent);
+}
+.xmas-sale {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.35rem 0 0.6rem;
+}
+.xmas-sale__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e0453a, #ff7a2f);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+.xmas-sale__count {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.xmas-sale__count strong {
+  color: var(--text-primary);
+}
+.xmas-days {
+  color: #9fe0b0;
+}
+
+/* ---------- Page snowfall ---------- */
+.xmas-snow-page {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ---------- Shared scene pieces ---------- */
+.xmas-scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+  z-index: 6;
+}
+.xmas-scene canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.xmas-ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 30' preserveAspectRatio='none'%3E%3Cpath d='M0 12 C120 4 220 18 340 10 S560 2 680 11 S900 19 1020 9 S1150 6 1200 12 V30 H0Z' fill='%23d6deea'/%3E%3Cpath d='M0 16 C140 8 260 20 380 14 S600 6 720 15 S940 22 1060 13 S1160 11 1200 16 V30 H0Z' fill='%23f2f5fa'/%3E%3C/svg%3E")
+    bottom / 100% 100% no-repeat;
+}
+.xmas-item {
+  position: absolute;
+  bottom: 14px;
+  height: var(--h, 46px);
+  width: auto;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+  user-select: none;
+}
+.xmas-moon {
+  position: absolute;
+  width: var(--moon, 52px);
+  height: var(--moon, 52px);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 34%, rgba(120, 120, 118, 0.55) 0 9%, transparent 10%),
+    radial-gradient(circle at 64% 58%, rgba(120, 120, 118, 0.5) 0 12%, transparent 13%),
+    radial-gradient(circle at 44% 76%, rgba(120, 120, 118, 0.45) 0 7%, transparent 8%),
+    radial-gradient(circle at 72% 30%, rgba(120, 120, 118, 0.4) 0 5%, transparent 6%),
+    radial-gradient(circle at 40% 38%, #d8d8d4 0%, #b9b9b4 55%, #9a9a95 100%);
+  box-shadow: 0 0 22px rgba(230, 230, 215, 0.22);
+  opacity: 0.88;
+}
+.xmas-santa,
+.xmas-gift,
+.xmas-kid {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
+}
+.xmas-santa {
+  width: var(--santa, 120px);
+  height: auto;
+}
+.xmas-gift {
+  width: 22px;
+  height: auto;
+}
+.xmas-kid {
+  height: 50px;
+  width: auto;
+  top: auto;
+  bottom: 12px;
+}
+
+/* ---------- Hero notch screen ---------- */
+html.xmas .hero-mac-screen {
+  padding-bottom: 86px;
+  background: radial-gradient(
+      ellipse 70% 68% at 50% 10%,
+      rgba(255, 122, 47, 0.1) 0%,
+      #07070c 55%,
+      #030306 100%
+    );
+}
+html.xmas .hero-mac-screen > *:not(.xmas-scene):not(.notch-under-glow) {
+  position: relative;
+  z-index: 7;
+}
+html.xmas .hero-mac-screen > .hero-mac-bar {
+  z-index: 9;
+}
+html.xmas .hero-popup-slot {
+  margin-top: 46px;
+}
+html.xmas .hero-mac-screen > .xmas-scene {
+  z-index: 8;
+}
+.xmas-scene--hero .xmas-moon {
+  right: 34px;
+  top: 52px;
+  --moon: 50px;
+}
+.xmas-scene--hero .xmas-ground {
+  height: 34px;
+}
+
+/* closed-notch Christmas moment: the tree comes out of the notch, snow falls,
+   the floor turns white, then everything tucks back in (loops) */
+.xmas-notch-pop {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 192px;
+  height: 36px;
+  transform: translateX(-50%);
+  border-radius: 0 0 22px 22px;
+  background: #000;
+  overflow: hidden;
+  z-index: 9;
+  pointer-events: none;
+  animation: xmasNotchPop 15s var(--ease-apple) infinite;
+  animation-delay: 2.5s;
+}
+.xmas-notch-pop__tree {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  height: 46px;
+  transform: translate(-50%, 70px);
+  animation: xmasNotchTree 15s var(--ease-apple) infinite;
+  animation-delay: 2.5s;
+}
+.xmas-notch-pop__moon {
+  --moon: 16px;
+  right: 18px;
+  top: 40px;
+  opacity: 0;
+  animation: xmasNotchFade 15s ease infinite;
+  animation-delay: 2.5s;
+}
+.xmas-notch-pop__floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 12px;
+  background: var(--xmas-snow);
+  border-radius: 50% 50% 0 0 / 70% 70% 0 0;
+  transform: translateY(14px);
+  animation: xmasNotchFloor 15s ease infinite;
+  animation-delay: 2.5s;
+}
+.xmas-notch-pop canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  animation: xmasNotchFade 15s ease infinite;
+  animation-delay: 2.5s;
+}
+@keyframes xmasNotchPop {
+  0%, 4% { height: 36px; width: 192px; }
+  10%, 52% { height: 104px; width: 230px; }
+  60%, 100% { height: 36px; width: 192px; }
+}
+@keyframes xmasNotchTree {
+  0%, 8% { transform: translate(-50%, 70px); }
+  16%, 48% { transform: translate(-50%, 0); }
+  56%, 100% { transform: translate(-50%, 70px); }
+}
+@keyframes xmasNotchFloor {
+  0%, 14% { transform: translateY(14px); }
+  24%, 50% { transform: translateY(0); }
+  56%, 100% { transform: translateY(14px); }
+}
+@keyframes xmasNotchFade {
+  0%, 10% { opacity: 0; }
+  16%, 50% { opacity: 1; }
+  56%, 100% { opacity: 0; }
+}
+
+/* ---------- Now panel (open notch) ---------- */
+html.xmas .now-panel {
+  position: relative;
+  padding-bottom: 96px;
+}
+html.xmas .now-card,
+html.xmas .try-card,
+html.xmas .pricing-card {
+  position: relative;
+}
+html.xmas .pricing-card::before {
+  left: 22px;
+  right: 22px;
+  top: -6px;
+  height: 15px;
+}
+html.xmas .now-card::before,
+html.xmas .try-card::before,
+html.xmas .pricing-card::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: -5px;
+  height: 13px;
+  border-radius: 10px 10px 0 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='13' viewBox='0 0 44 13'%3E%3Cpath d='M0 0H44V5 Q40 12 35 7 Q30 2 25 8 Q20 13 14 7 Q9 2 5 8 Q2 11 0 6Z' fill='%23f2f5fa'/%3E%3C/svg%3E")
+    repeat-x;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.25));
+}
+.xmas-scene--now .xmas-moon {
+  --moon: 46px;
+}
+.xmas-scene--now .xmas-ground {
+  height: 40px;
+}
+.xmas-scene--now .xmas-santa {
+  --santa: 110px;
+}
+.xmas-glance-days {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* ---------- Try it live page ---------- */
+html.xmas .xmas-try-host {
+  position: relative;
+  padding-bottom: 92px;
+}
+
+/* ---------- Pills / copy ---------- */
+html.xmas .launch-pill.xmas-pill {
+  background: linear-gradient(90deg, rgba(224, 69, 58, 0.22), rgba(255, 122, 47, 0.2));
+  color: #ffd2b5;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 720px) {
+  html.xmas .hero-mac-screen {
+    padding-bottom: 74px;
+  }
+  .xmas-scene--hero .xmas-moon {
+    --moon: 36px;
+    right: 18px;
+    top: 46px;
+  }
+  .xmas-item {
+    height: calc(var(--h, 46px) * 0.78);
+  }
+  .xmas-kid {
+    height: 40px;
+  }
+  .xmas-santa {
+    --santa: 86px;
+  }
+  html.xmas .now-panel {
+    padding-bottom: 84px;
+  }
+}
+
+/* ---------- Reduced motion: keep the look, stop the movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .xmas-notch-pop,
+  .xmas-notch-pop__tree,
+  .xmas-notch-pop__moon,
+  .xmas-notch-pop__floor,
+  .xmas-notch-pop canvas {
+    animation: none;
+  }
+  .xmas-notch-pop {
+    display: none;
+  }
+}
+
+/* keep "Get Buddy — $9 $7" on one line */
+html.xmas .btn,
+html.xmas .mac-menubar__download {
+  white-space: nowrap;
+}
+
+/* ---------- Push people to "Try it live" ---------- */
+html.xmas .xmas-try-btn {
+  position: relative;
+  color: #fff;
+  box-shadow: 0 0 0 1px rgba(159, 224, 176, 0.55), 0 0 22px rgba(159, 224, 176, 0.25);
+  animation: xmasTryGlow 2.6s ease-in-out infinite;
+}
+@keyframes xmasTryGlow {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(159, 224, 176, 0.45), 0 0 14px rgba(159, 224, 176, 0.15); }
+  50% { box-shadow: 0 0 0 1px rgba(159, 224, 176, 0.8), 0 0 28px rgba(159, 224, 176, 0.35); }
+}
+.xmas-try-note {
+  margin-top: -0.35rem;
+  font-size: 0.8rem;
+  color: #9fe0b0;
+  text-align: center;
+}
+.xmas-try-cta {
+  margin: clamp(1.75rem, 4vh, 2.5rem) auto 1.25rem;
+  max-width: 640px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  position: relative;
+  z-index: 7;
+}
+.xmas-try-cta__title {
+  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.xmas-try-cta__sub {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  max-width: 520px;
+}
+.xmas-try-cta__btn {
+  margin-top: 0.35rem;
+}
+.xmas-banner__try {
+  color: #9fe0b0;
+  font-weight: 600;
+  text-decoration: none;
+  margin-left: 0.25rem;
+}
+.xmas-banner__try:hover {
+  text-decoration: underline;
+}
+.xmas-try-float {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 59;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.35rem 0.35rem 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(16, 16, 23, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(159, 224, 176, 0.35);
+  transform: translateY(140%);
+  opacity: 0;
+  transition: transform 0.45s var(--ease-apple), opacity 0.3s ease;
+}
+.xmas-try-float.is-on {
+  transform: none;
+  opacity: 1;
+}
+.xmas-try-float__link {
+  color: var(--text-primary);
+  font-weight: 650;
+  font-size: 0.9rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+.xmas-try-float__sub {
+  font-weight: 500;
+  font-size: 0.76rem;
+  color: #9fe0b0;
+}
+.xmas-try-float__close {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.xmas-try-float__close:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+}
+@media (max-width: 640px) {
+  .xmas-banner__try,
+  .xmas-try-float__sub {
+    display: none;
+  }
+  .xmas-try-float {
+    left: 50%;
+    bottom: 14px;
+    transform: translate(-50%, 140%);
+  }
+  .xmas-try-float.is-on {
+    transform: translate(-50%, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.xmas .xmas-try-btn {
+    animation: none;
+  }
+}
