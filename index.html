@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="google-site-verification" content="WXG8tGsWgnJkIO8PglugWGj6aPtEn8pkUhyz2PdOAic" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Buddy — Private AI &amp; Productivity in Your Mac’s Notch</title>
+    <title>Buddy for Mac — Claude usage, AI agent approvals and private AI in your notch</title>
     <meta
       name="description"
       content="Buddy is a private AI notch app for MacBook. On-device AI and voice, a Claude Code usage tracker, AI agent approvals, file shelf and focus timer in your notch."
@@ -122,6 +122,7 @@
       <a href="#now">Now tab</a>
       <a href="#ai">On-device AI</a>
       <a href="#usage-meters">AI limits</a>
+      <a href="#approvals">Approvals</a>
       <a href="#popups">Notch pop-ups</a>
       <a href="#features">Features</a>
       <a href="#demo">Interactive Demo</a>
@@ -287,7 +288,7 @@
                 height="44"
                 alt="Buddy app icon"
               />
-              <span class="launch-pill">Early Access 1.0</span>
+              <span class="launch-pill">Early Access · v1.1</span>
             </div>
 
             <div class="hero-countdown">
@@ -295,17 +296,16 @@
                 <div class="hero-countdown__glow" aria-hidden="true"></div>
                 <div class="hero-live-pill">
                   <span class="live-dot" aria-hidden="true"></span>
-                  <span>Buddy 1.0 Early Access is out now.</span>
+                  <span>Buddy 1.1 is out now: approve AI agents from the notch.</span>
                 </div>
               </div>
             </div>
 
             <h1 id="hero-heading" class="hero-title">
-              Private AI that lives in your notch.
+              Never run out of Claude usage by surprise again.
             </h1>
             <p class="hero-subtitle">
-              Hold <kbd class="kbd">Fn</kbd> to talk to Buddy on-device, circle anything on screen with
-              <kbd class="kbd">Fn + Control</kbd>, and keep Now, Clips, Apple Reminders, Week view, focus sounds, and calendar one hover away.
+              Buddy lives in your MacBook notch. See your Claude usage and reset time at a glance, approve Claude Code and Codex actions without hunting for Terminal, and hold <kbd class="kbd">Fn</kbd> to talk to a private AI that runs on your Mac.
             </p>
 
             <div class="hero-actions">
@@ -333,16 +333,191 @@
               $9 early-access price · one-time, free 1.x updates
             </p>
             <p class="hero-req-note">
-              Apple Silicon Mac (M1 or newer) · macOS 26 or later · internet once for a ~3.5 GB on-device AI download. Tested on M1, M3, M4 and M5 Macs.
+              Apple Silicon Mac (M1 or newer) · macOS 26 or later · one-time ~3.5 GB AI download · 8 GB RAM minimum, 16 GB recommended. Tested on M1, M3, M4 and M5 Macs.
             </p>
 
             <div class="hero-meta-row">
-              <a class="replay-btn" href="#now">Explore Now tab</a>
+              <a class="replay-btn" href="#approvals">See v1.1 approvals</a>
               <a class="replay-btn" href="./install/" data-umami-event="open-install">Read install guide</a>
             </div>
           </div>
         </div>
       </section>
+
+      <!-- =========================================================
+           NEW in v1.1 — AI agent approvals from the notch
+           ========================================================= -->
+      <section id="approvals" class="section" aria-labelledby="approvals-heading">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <span class="coming-soon-badge">New in v1.1</span>
+            <h2 id="approvals-heading" class="section-title">
+              Approve AI agents from the notch.
+            </h2>
+            <p class="section-lead">
+              When Claude Code or Codex wants to edit a file or run a command, the request drops down from the notch. Decide in one click and stay in your editor.
+            </p>
+          </div>
+
+          <div class="coming-soon-grid" data-reveal>
+            <article class="coming-soon-card">
+              <span class="coming-soon-card__tag">Allow</span>
+              <h3 class="coming-soon-card__title">Let the agent continue</h3>
+              <p class="coming-soon-card__copy">
+                See the exact file edit or command, then allow it without switching windows.
+              </p>
+            </article>
+            <article class="coming-soon-card">
+              <span class="coming-soon-card__tag">Deny</span>
+              <h3 class="coming-soon-card__title">Stop a risky action</h3>
+              <p class="coming-soon-card__copy">
+                An agent tries to delete a file? Deny it from the notch. Zero panic.
+              </p>
+            </article>
+            <article class="coming-soon-card">
+              <span class="coming-soon-card__tag">Always</span>
+              <h3 class="coming-soon-card__title">Trust it for this session</h3>
+              <p class="coming-soon-card__copy">
+                For Claude Code, allow the same kind of request for the rest of the session. Codex supports Allow and Deny.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           4. AI LIMITS HIGHLIGHT — Draining Claude Asterisk + Antigravity Meter
+           ========================================================= -->
+      <section id="usage-meters" class="section" aria-labelledby="usage-heading">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <h2 id="usage-heading" class="section-title">
+              Know your AI limits without leaving your work.
+            </h2>
+            <p class="section-lead">
+              Part of Buddy’s all-in-one notch workspace—sitting naturally alongside on-device AI, voice, tasks, and Clips.
+            </p>
+          </div>
+
+          <div class="usage-stage" data-usage-stage data-anim-loop data-reveal>
+            <div class="usage-mac-frame">
+              <div class="usage-menubar">
+                <span data-usage-front-app>Front app: Claude or Antigravity</span>
+                <span>Notch workspace</span>
+              </div>
+
+              <!-- Notch with Claude Draining Asterisk + Antigravity Meter -->
+              <div class="usage-notch-pill">
+                <!-- Claude Asterisk that drains like a glass of water -->
+                <div
+                  class="usage-meter-item"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Claude usage meter — hover or tap to view percentage"
+                  data-claude-meter-wrap
+                >
+                  <span class="usage-tooltip" data-claude-pct>Claude · 12% used</span>
+
+                  <svg class="claude-asterisk-svg" viewBox="0 0 48 48" aria-hidden="true">
+                    <defs>
+                      <clipPath id="claude-asterisk-clip">
+                        <g transform="translate(24 24)">
+                          <rect x="-3.4" y="-19" width="6.8" height="38" rx="3.4" />
+                          <rect x="-3.4" y="-19" width="6.8" height="38" rx="3.4" transform="rotate(60)" />
+                          <rect x="-3.4" y="-19" width="6.8" height="38" rx="3.4" transform="rotate(120)" />
+                        </g>
+                      </clipPath>
+                    </defs>
+
+                    <!-- Empty glass silhouette -->
+                    <g transform="translate(24 24)" fill="rgba(255, 122, 47, 0.16)">
+                      <rect x="-3.4" y="-19" width="6.8" height="38" rx="3.4" />
+                      <rect x="-3.4" y="-19" width="6.8" height="38" rx="3.4" transform="rotate(60)" />
+                      <rect x="-3.4" y="-19" width="6.8" height="38" rx="3.4" transform="rotate(120)" />
+                    </g>
+
+                    <!-- Draining liquid inside asterisk clip -->
+                    <g clip-path="url(#claude-asterisk-clip)">
+                      <g data-claude-liquid transform="translate(0, 7)">
+                        <path
+                          class="usage-wave-surface"
+                          d="M -6 2 Q 6 -1 18 2 T 42 2 T 56 2 L 56 54 L -6 54 Z"
+                          fill="#FF7A2F"
+                        />
+                      </g>
+                    </g>
+                  </svg>
+
+                  <div class="usage-meter-label">
+                    <span class="usage-meter-title">Claude</span>
+                    <span class="usage-meter-hint">Hover for %</span>
+                  </div>
+                </div>
+
+                <!-- Antigravity Meter Next to It -->
+                <div
+                  class="usage-meter-item"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Antigravity usage meter — hover or tap to view percentage"
+                  data-ag-meter-wrap
+                >
+                  <span class="usage-tooltip" data-ag-pct>Antigravity · 18% used</span>
+
+                  <div class="usage-meter-label" style="width: 100%;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;">
+                      <span class="usage-meter-title">Antigravity</span>
+                      <span class="usage-meter-hint">CLI</span>
+                    </div>
+                    <div class="ag-meter-bar" aria-hidden="true">
+                      <div class="ag-meter-fill" data-ag-fill></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="now-stage-controls">
+              <button type="button" class="sound-pill is-active" data-usage-app-btn="both" aria-pressed="true">
+                Both active
+              </button>
+              <button type="button" class="sound-pill" data-usage-app-btn="claude" aria-pressed="false">
+                Claude in front
+              </button>
+              <button type="button" class="sound-pill" data-usage-app-btn="antigravity" aria-pressed="false">
+                Antigravity in front
+              </button>
+              <button type="button" class="micro-btn" data-usage-replay>
+                Replay drain
+              </button>
+            </div>
+          </div>
+
+          <div class="usage-explain-grid" data-reveal>
+            <article class="usage-explain-card">
+              <h3 class="usage-explain-card__title">Shown when it’s the app in front</h3>
+              <p class="usage-explain-card__copy">
+                The meter appears in the notch when Claude or Antigravity is the app in front, and stays out of your way everywhere else.
+              </p>
+            </article>
+
+            <article class="usage-explain-card">
+              <h3 class="usage-explain-card__title">Optional Claude meter</h3>
+              <p class="usage-explain-card__copy">
+                The Claude usage meter is optional and off by default. Turn it on in Settings whenever you want it.
+              </p>
+            </article>
+
+            <article class="usage-explain-card">
+              <h3 class="usage-explain-card__title">Local Antigravity CLI</h3>
+              <p class="usage-explain-card__copy">
+                Antigravity usage comes straight from its own command-line tool running on your Mac.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
 
       <!-- =========================================================
            2. NOW TAB SECTION — First view on notch hover
@@ -852,7 +1027,7 @@
               Talk to your Mac. Completely on-device.
             </h2>
             <p class="section-lead">
-              Buddy can open apps, play music, and handle everyday Mac tasks—running AI and voice locally, offline, with no account and nothing sent to the cloud.
+              Buddy can open apps, play music, and handle everyday Mac tasks—running AI and voice on your Mac, offline after setup, with no account.
             </p>
           </div>
 
@@ -880,9 +1055,9 @@
               </article>
 
               <article class="ai-card">
-                <h3 class="ai-card__title">100% on-device</h3>
+                <h3 class="ai-card__title">On-device AI</h3>
                 <p class="ai-card__body">
-                  Both the AI and voice run directly on your Mac. It works offline, needs no account, and sends nothing to the cloud.
+                  Both the AI and voice run directly on your Mac. It works offline after setup, needs no account, and your questions and voice do not go to a cloud AI.
                 </p>
               </article>
             </div>
@@ -975,138 +1150,6 @@
         </div>
       </section>
 
-      <!-- =========================================================
-           4. AI LIMITS HIGHLIGHT — Draining Claude Asterisk + Antigravity Meter
-           ========================================================= -->
-      <section id="usage-meters" class="section" aria-labelledby="usage-heading">
-        <div class="container">
-          <div class="section-header" data-reveal>
-            <h2 id="usage-heading" class="section-title">
-              Know your AI limits without leaving your work.
-            </h2>
-            <p class="section-lead">
-              Part of Buddy’s all-in-one notch workspace—sitting naturally alongside on-device AI, voice, tasks, and Clips.
-            </p>
-          </div>
-
-          <div class="usage-stage" data-usage-stage data-anim-loop data-reveal>
-            <div class="usage-mac-frame">
-              <div class="usage-menubar">
-                <span data-usage-front-app>Front app: Claude or Antigravity</span>
-                <span>Notch workspace</span>
-              </div>
-
-              <!-- Notch with Claude Draining Asterisk + Antigravity Meter -->
-              <div class="usage-notch-pill">
-                <!-- Claude Asterisk that drains like a glass of water -->
-                <div
-                  class="usage-meter-item"
-                  tabindex="0"
-                  role="button"
-                  aria-label="Claude usage meter — hover or tap to view percentage"
-                  data-claude-meter-wrap
-                >
-                  <span class="usage-tooltip" data-claude-pct>Claude · 12% used</span>
-
-                  <svg class="claude-asterisk-svg" viewBox="0 0 48 48" aria-hidden="true">
-                    <defs>
-                      <clipPath id="claude-asterisk-clip">
-                        <g transform="translate(24 24)">
-                          <rect x="-3.4" y="-19" width="6.8" height="38" rx="3.4" />
-                          <rect x="-3.4" y="-19" width="6.8" height="38" rx="3.4" transform="rotate(60)" />
-                          <rect x="-3.4" y="-19" width="6.8" height="38" rx="3.4" transform="rotate(120)" />
-                        </g>
-                      </clipPath>
-                    </defs>
-
-                    <!-- Empty glass silhouette -->
-                    <g transform="translate(24 24)" fill="rgba(255, 122, 47, 0.16)">
-                      <rect x="-3.4" y="-19" width="6.8" height="38" rx="3.4" />
-                      <rect x="-3.4" y="-19" width="6.8" height="38" rx="3.4" transform="rotate(60)" />
-                      <rect x="-3.4" y="-19" width="6.8" height="38" rx="3.4" transform="rotate(120)" />
-                    </g>
-
-                    <!-- Draining liquid inside asterisk clip -->
-                    <g clip-path="url(#claude-asterisk-clip)">
-                      <g data-claude-liquid transform="translate(0, 7)">
-                        <path
-                          class="usage-wave-surface"
-                          d="M -6 2 Q 6 -1 18 2 T 42 2 T 56 2 L 56 54 L -6 54 Z"
-                          fill="#FF7A2F"
-                        />
-                      </g>
-                    </g>
-                  </svg>
-
-                  <div class="usage-meter-label">
-                    <span class="usage-meter-title">Claude</span>
-                    <span class="usage-meter-hint">Hover for %</span>
-                  </div>
-                </div>
-
-                <!-- Antigravity Meter Next to It -->
-                <div
-                  class="usage-meter-item"
-                  tabindex="0"
-                  role="button"
-                  aria-label="Antigravity usage meter — hover or tap to view percentage"
-                  data-ag-meter-wrap
-                >
-                  <span class="usage-tooltip" data-ag-pct>Antigravity · 18% used</span>
-
-                  <div class="usage-meter-label" style="width: 100%;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;">
-                      <span class="usage-meter-title">Antigravity</span>
-                      <span class="usage-meter-hint">CLI</span>
-                    </div>
-                    <div class="ag-meter-bar" aria-hidden="true">
-                      <div class="ag-meter-fill" data-ag-fill></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="now-stage-controls">
-              <button type="button" class="sound-pill is-active" data-usage-app-btn="both" aria-pressed="true">
-                Both active
-              </button>
-              <button type="button" class="sound-pill" data-usage-app-btn="claude" aria-pressed="false">
-                Claude in front
-              </button>
-              <button type="button" class="sound-pill" data-usage-app-btn="antigravity" aria-pressed="false">
-                Antigravity in front
-              </button>
-              <button type="button" class="micro-btn" data-usage-replay>
-                Replay drain
-              </button>
-            </div>
-          </div>
-
-          <div class="usage-explain-grid" data-reveal>
-            <article class="usage-explain-card">
-              <h3 class="usage-explain-card__title">Shown when it’s the app in front</h3>
-              <p class="usage-explain-card__copy">
-                The meter appears in the notch when Claude or Antigravity is the app in front, and stays out of your way everywhere else.
-              </p>
-            </article>
-
-            <article class="usage-explain-card">
-              <h3 class="usage-explain-card__title">Optional Claude meter</h3>
-              <p class="usage-explain-card__copy">
-                The Claude usage meter is optional and off by default. Turn it on in Settings whenever you want it.
-              </p>
-            </article>
-
-            <article class="usage-explain-card">
-              <h3 class="usage-explain-card__title">Local Antigravity CLI</h3>
-              <p class="usage-explain-card__copy">
-                Antigravity usage comes straight from its own command-line tool running on your Mac.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
 
       <!-- =========================================================
            5. BIG HIGHLIGHT — Pop-ups that drop from the notch
@@ -1414,7 +1457,7 @@
                         </svg>
                       </div>
                       <div class="circle-answer-bubble">
-                        Running locally on your Mac. No screenshots or text leave your machine.
+                        Running locally on your Mac. Your screenshot does not go to a cloud AI.
                       </div>
                     </div>
                   </div>
@@ -1778,7 +1821,7 @@
                     id="demo-notepad-field"
                     class="demo-notepad-input"
                     type="text"
-                    value="Ship Buddy early access 1.0"
+                    value="Ship Buddy 1.1"
                     data-demo-notepad
                   />
                   <div class="focus-row">
@@ -1910,12 +1953,12 @@
       </section>
 
       <!-- =========================================================
-           6. COMING SOON (Not included in Early Access 1.0 yet)
+           6. COMING SOON (Not included in v1.1 yet)
            ========================================================= -->
       <section id="coming-soon" class="section" aria-labelledby="coming-soon-heading">
         <div class="container">
           <div class="section-header" data-reveal>
-            <span class="coming-soon-badge">Coming soon · Not in Early Access 1.0 yet</span>
+            <span class="coming-soon-badge">Coming soon · Not in v1.1 yet</span>
             <h2 id="coming-soon-heading" class="section-title">
               On the roadmap next.
             </h2>
@@ -1925,13 +1968,6 @@
           </div>
 
           <div class="coming-soon-grid" data-reveal>
-            <article class="coming-soon-card">
-              <span class="coming-soon-card__tag">Coming soon</span>
-              <h3 class="coming-soon-card__title">Claude Code approvals in the notch</h3>
-              <p class="coming-soon-card__copy">
-                Allow or Reject Claude Code actions right from the notch without switching windows.
-              </p>
-            </article>
 
             <article class="coming-soon-card">
               <span class="coming-soon-card__tag">Coming soon</span>
@@ -1959,10 +1995,10 @@
         <div class="container">
           <div class="section-header" data-reveal>
             <h2 id="privacy-heading" class="section-title">
-              Processed on your Mac. Never uploaded.
+              Processed on your Mac.
             </h2>
             <p class="section-lead">
-              AI, voice, Circle mode, screenshots, notes, and files are processed on your Mac and never uploaded.
+              AI, voice, Circle mode, screenshots, notes, and files are processed on your Mac. Two honest exceptions: Reminders and Calendar sync through your own iCloud, and the optional Claude usage meter asks Anthropic for your usage.
             </p>
           </div>
 
@@ -1977,7 +2013,7 @@
                 </div>
                 <div class="privacy-node">
                   <span>Screenshots, notes &amp; files</span>
-                  <span class="privacy-node__tag">Never uploaded</span>
+                  <span class="privacy-node__tag">Stay on your Mac</span>
                 </div>
                 <div class="privacy-node">
                   <span>Reminders &amp; Calendar</span>
@@ -2045,7 +2081,7 @@
       <section id="pricing" class="section" aria-labelledby="pricing-heading">
         <div class="container">
           <div class="pricing-card" data-reveal>
-            <span class="mini-card__subtle">Early Access 1.0</span>
+            <span class="mini-card__subtle">Early Access · v1.1</span>
             <h2 id="pricing-heading" class="pricing-amount">$9 USD</h2>
             <p class="pricing-sub">
               $9 early-access price · one-time, free 1.x updates. No subscription, no per-token billing.
@@ -2099,6 +2135,44 @@
                 <div class="faq-panel__inner">
                   <p class="faq-panel__body">
                     Yes. Buddy is in early access and not yet notarized by Apple, so macOS shows this once. Click Done (NOT Move to Bin). Then open System Settings → Privacy &amp; Security, scroll down, and click Open Anyway next to Buddy. You only do this once. Follow our step-by-step <a href="./install/" data-umami-event="open-install">Open Anyway install guide</a> for screenshots and Terminal steps.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+                        <div class="faq-item">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                data-faq-trigger
+              >
+                <span>Does Buddy send my data anywhere?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel__inner">
+                  <p class="faq-panel__body">
+                    Buddy’s AI, voice and screen help run on your Mac. Your questions, voice and screenshots do not go to a cloud AI. There are two exceptions. First, the optional Claude usage meter asks Anthropic for your usage with your existing Claude Code login, the same way Claude Code does. Turn the meter off if you do not want this. Second, if you use Apple Reminders or Calendar in Buddy, they sync through your own iCloud account, as Apple’s apps do. Buddy has no account of its own.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                data-faq-trigger
+              >
+                <span>What if Buddy does not work on my Mac?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel__inner">
+                  <p class="faq-panel__body">
+                    There is a 30-day money-back guarantee. Email <a href="mailto:mohdisrahar@gmail.com">mohdisrahar@gmail.com</a> with your Gumroad receipt within 30 days, and you get a full refund. Please check the requirements first: Apple Silicon (M1 or newer) and macOS 26 or later.
                   </p>
                 </div>
               </div>
